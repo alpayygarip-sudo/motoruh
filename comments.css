@@ -1,0 +1,174 @@
+/* comments.css */
+
+/* Yorumun ana iskeleti: Yazar paneli ve yorum balonu */
+.post-layout {
+    display: grid;
+    /* GÜNCELLEME: Yazar paneli için daha dar bir alan ayırdık */
+    grid-template-columns: 130px 1fr; 
+    gap: 1.5rem;
+}
+
+/* Yazar Bilgi Paneli */
+.author-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 1.5rem; /* İçeriğin yukarıdan başlaması için */
+}
+
+.author-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--border-color);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.author-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-top: 0.75rem;
+}
+
+.author-rank {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-top: 0.25rem;
+}
+
+/* YENİ: Yazarın diğer bilgileri için alan */
+.author-meta {
+    font-size: 0.75rem;
+    color: var(--text-dark);
+    margin-top: 0.75rem;
+    line-height: 1.5;
+}
+
+
+/* Yorum İçeriği Alanı (Konuşma Balonu) */
+.post-content-container {
+    background-color: var(--bg-light);
+    border-radius: 0.75rem;
+    padding: 1.5rem; /* Padding'i biraz azalttık */
+    border: 1px solid var(--border-color);
+    position: relative; /* Balonun oku için referans noktası */
+}
+
+/* YENİ: Konuşma balonuna yazar paneline doğru bir ok ekliyoruz */
+.post-content-container::before {
+    content: '';
+    position: absolute;
+    top: 30px; /* Okun dikey konumu */
+    left: -10px; /* Okun yatay konumu (balonun dışına taşar) */
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 10px solid var(--border-color); /* Okun dış çerçevesi */
+}
+.post-content-container::after {
+    content: '';
+    position: absolute;
+    top: 31px; /* Çerçevenin 1px içine */
+    left: -8px; /* Çerçevenin 1px içine */
+    width: 0;
+    height: 0;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+    border-right: 9px solid var(--bg-light); /* Okun iç rengi (balonla aynı) */
+}
+
+
+.post-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.post-date {
+    font-size: 0.875rem;
+    color: var(--text-dark);
+}
+
+.post-body {
+    line-height: 1.7;
+    color: var(--text-light);
+    font-size: 0.95rem; /* Yazı tipini hafif büyüttük */
+}
+
+/* Yorumun altındaki Beğen/Yanıtla butonları */
+.post-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+/* Buton stilleri */
+.post-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+.post-action-btn:hover {
+    background-color: var(--bg-dark);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+.post-action-btn.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+.post-action-btn .like-count {
+    min-width: 1.25rem;
+    text-align: center;
+}
+
+/* İç içe yorumlar (yanıtlar) için girinti */
+.replies-container {
+    margin-top: 1.5rem;
+    padding-left: 2.5rem;
+    border-left: 2px solid var(--border-color);
+}
+
+/* Mobil Cihazlar için Düzenleme */
+@media (max-width: 768px) {
+    .post-layout {
+        grid-template-columns: 1fr; /* Sütunları alt alta getir */
+    }
+    .author-panel {
+        flex-direction: row;
+        gap: 1rem;
+        padding: 0.75rem;
+        border-bottom: 1px solid var(--border-color);
+        background: none;
+    }
+    .author-avatar {
+        width: 48px;
+        height: 48px;
+    }
+    .author-details {
+        text-align: left;
+    }
+    .post-content-container::before,
+    .post-content-container::after {
+        display: none; /* Mobilde konuşma balonu okunu gizle */
+    }
+}

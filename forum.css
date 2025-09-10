@@ -1,0 +1,821 @@
+/* BU KOD BLOĞUNU DEĞİŞTİRİN */
+/* GÜNCELLENDİ: Forum Yerleşimi Düzeltildi */
+.forum-container {
+    padding: 2rem 1.5rem; /* Mobil için boşluklar ayarlandı */
+    display: flex;
+    flex-direction: column; /* Mobil için varsayılan: alt alta */
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+@media (min-width: 1024px) { /* lg ve üzeri */
+    .forum-container {
+        flex-direction: row; /* Masaüstünde yan yana */
+        padding: 2rem;
+    }
+}
+
+.forum-sidebar-left, .forum-sidebar-right {
+    width: 100%; /* Mobil için tam genişlik */
+    flex-shrink: 0; 
+}
+
+@media (min-width: 1024px) { /* lg ve üzeri */
+    .forum-sidebar-left {
+        width: 300px;
+        position: sticky;
+        top: 6rem;
+    }
+    .forum-sidebar-right {
+        width: 280px;
+        position: sticky;
+        top: 6rem;
+    }
+}
+
+.forum-main-content {
+    width: 100%;
+    min-width: 0; /* Flexbox taşma sorunlarını önler */
+    /* GÜNCELLEME: flex: 1; kuralı, masaüstünde kalan boşluğu doldurmasını sağlar */
+    flex: 1; 
+}
+
+/* ... (dosyanın geri kalan tüm stilleri aynı kalıyor) ... */
+
+/* BU KOD BLOĞUNU DEĞİŞTİRİN */
+
+.forum-sidebar-right {
+    width: 280px; /* ESKİ: 20% -> YENİ: 280px */
+    position: -webkit-sticky;
+    position: sticky;
+    top: 2rem;
+    flex-shrink: 0;
+}
+
+/* Tablet ve altı için sütunları alt alta getir */
+@media (max-width: 1024px) {
+    .forum-container {
+        flex-direction: column;
+    }
+    .forum-sidebar-left,
+    .forum-sidebar-right {
+        width: 100%;
+        position: static; /* Mobil'de yapışkanlığı iptal et */
+    }
+}
+/* --- YENİ YERLEŞİM SONU --- */
+
+
+/* --- MEVCUT ESKİ STİLLERİNİZ --- */
+
+/* forum.css dosyasındaki .thread-card stilini güncelleyin */
+.thread-card {
+    background-color: var(--bg-light);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    
+    /* YENİ: Sol tarafa vurgu kenarlığı ekliyoruz */
+    border: 1px solid var(--border-color);
+    border-left-width: 4px;
+    border-left-color: var(--border-color); /* Varsayılan renk */
+}
+/* YENİ: Gelişmiş hover efekti */
+.thread-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    border-color: var(--primary); /* Fare üzerine gelince tüm kenarlıklar turuncu olsun */
+    box-shadow: 0 8px 25px rgba(var(--primary-rgb), 0.15);
+}
+
+/* ÇÖZÜLDÜ olarak işaretlenen konular için özel stil */
+.thread-card.solved {
+    border-left-color: var(--winner); /* Yeşil renk */
+}
+
+.thread-meta {
+    display: flex;
+    align-items:center;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+}
+
+.thread-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.thread-action-btn:hover {
+    color: var(--primary);
+}
+
+.thread-action-btn.liked {
+    color: #ef4444; /* red-500 */
+    font-weight: bold;
+}
+
+.thread-action-btn.liked i {
+    fill: #ef4444;
+}
+
+
+.comments-accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out; /* Sadece max-height'i izle */
+    border-top: 1px solid transparent; /* Başlangıçta görünmez border */
+}
+
+.comments-accordion-content.open {
+    /* Bu kurallar ana kurala taşındı, burası artık boş */
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    margin-top: 1rem;
+    border-top-color: var(--border-color); /* Açılınca border'ı görünür yap */
+}
+.comment-item {
+    padding-left: 0.5rem;
+}
+
+.comment-item:last-child {
+    border-bottom: none;
+}
+
+.comment-meta {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.comment-content {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.new-comment-form textarea.modern-textarea {
+    min-height: 40px;
+    height: auto;
+    resize: vertical;
+}
+
+/* DÜZELTİLMİŞ KURAL */
+.modern-input,
+.modern-textarea {
+    width: 100%;
+    background-color: var(--bg-dark); /* Değişiklik burada yapıldı */
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+}
+/* forum.css dosyasındaki :focus stillerini güncelleyin */
+.modern-input:focus,
+.modern-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    /* YENİ: İçeriye doğru hafif bir gölge ve arkaplan rengi değişimi */
+    background-color: var(--bg-dark); /* Arka planı koyulaştır */
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.2), inset 0 1px 2px rgba(0,0,0,0.5);
+}
+/* Görsel Önizleme Kartları */
+.image-preview-card {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.image-preview-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-preview-card .delete-preview-btn {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.image-preview-card:hover .delete-preview-btn {
+    opacity: 1;
+}
+
+/* Popüler Konular Link Stilleri */
+#popular-threads-list a {
+    font-size: 1rem; /* Slightly smaller for sidebar */
+    line-height: 1.5;
+    font-weight: 600;
+    display: block;
+    transition: all 0.2s ease;
+}
+
+#popular-threads-list a:hover {
+    color: var(--primary);
+    transform: translateX(5px);
+    /* YENİ: Arka plan vurgusu */
+    background-color: rgba(var(--primary-rgb), 0.05); 
+}
+#category-filter-list a {
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    left: 0;
+}
+#category-filter-list a:hover {
+    background-color: rgba(var(--primary-rgb), 0.1);
+    color: var(--primary);
+    left: 4px; /* Hafif sağa kayma efekti */
+}
+
+/* Aktif Kullanıcılar Listesi Stilleri */
+/* Aktif Kullanıcılar Listesi İçin */
+.user-list-item {
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+.user-list-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: scale(1.03);
+}
+
+.user-list-item .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--bg-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: var(--text-light);
+    border: 2px solid var(--border-color);
+}
+
+.user-list-item .user-info .user-name {
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.user-list-item .user-info .user-stats {
+    font-size: 0.8rem;
+    color: var(--text-dark);
+}
+
+/* Üyelik Formu Stilleri */
+#auth-container .auth-form-group {
+    margin-bottom: 1rem;
+}
+
+#auth-container .auth-input {
+    width: 100%;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+#auth-container .auth-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.3);
+}
+
+#auth-container .password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#auth-container .toggle-password {
+    position: absolute;
+    right: 0.75rem;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+#auth-container .toggle-password:hover {
+    color: var(--primary);
+}
+
+#auth-container .auth-switch-link {
+    color: var(--primary);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+#auth-container .auth-error-message {
+    color: #ef4444;
+    font-size: 0.875rem;
+    min-height: 1.25rem;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+/* Parola Kuralları Stilleri */
+.password-rules {
+    list-style-type: none;
+    padding: 0;
+    margin: 0.5rem 0;
+}
+
+.password-rules li {
+    font-size: 0.8rem;
+    color: var(--text-dark);
+    transition: color 0.3s ease;
+}
+
+.password-rules li.invalid {
+    color: #ef4444; /* red-500 */
+}
+
+.password-rules li.valid {
+    color: #22c55e; /* green-500 */
+    text-decoration: line-through;
+}
+
+
+/* Sayfalama Stilleri */
+.pagination-btn {
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    color: var(--text-dark);
+    font-weight: bold;
+    width: 40px;
+    height: 40px;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.pagination-btn.active {
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    cursor: default;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.modern-input option {
+    background-color: var(--bg-light); /* Koyu gri arka plan */
+    color: var(--text-light);      /* Beyaz yazı */
+}
+
+/* forum.css dosyasının en sonuna ekleyin */
+
+/* --- En İyi Cevap Vurgulama Stili --- */
+.best-answer-highlight {
+    border: 2px solid #22c55e; /* green-500 */
+    border-radius: 0.5rem;
+    padding: 1rem;
+    background-color: rgba(34, 197, 94, 0.05);
+    position: relative;
+    margin-left: 0 !important; /* Varsa diğer girintileri sıfırla */
+}
+
+.best-answer-highlight::before {
+    content: 'YAZARIN SEÇTİĞİ ÇÖZÜM';
+    position: absolute;
+    top: -12px;
+    left: 1rem;
+    background-color: #22c55e;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+
+/* forum.css dosyasının en sonuna ekleyin */
+
+/* --- Reaksiyon Sistemi Stilleri --- */
+.reaction-container {
+    position: relative;
+    display: inline-flex;
+}
+
+.reaction-popup {
+    position: absolute;
+    bottom: 100%; /* Butonun üzerinde çıksın */
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 0.75rem;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 9999px; /* Tam yuvarlak kapsül */
+    padding: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    
+    /* Animasyon için başlangıç durumu */
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+    visibility: hidden;
+    transition: all 0.2s ease-out;
+}
+
+.reaction-popup.open {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    visibility: visible;
+}
+
+.reaction-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--bg-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.reaction-icon:hover {
+    transform: scale(1.2);
+    background-color: var(--primary);
+}
+
+.reactions-display {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.75rem;
+}
+
+.reaction-summary-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background-color: rgba(var(--primary-rgb), 0.1);
+    border: 1px solid var(--primary);
+    color: var(--text-light);
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.reaction-summary-item.user-reacted {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* forum.css dosyasının en sonuna ekleyin */
+
+/* --- Yorumlar İçin Reaksiyon Özeti Stili --- */
+.comment-item .reactions-display {
+    padding-left: 3.5rem; /* Yorum girintisiyle hizala */
+    margin-top: 0.5rem;
+}
+
+.comment-item .reaction-summary-item {
+    padding: 1px 6px;
+    font-size: 0.7rem;
+}
+
+.comment-item .reaction-summary-item i {
+    width: 0.8rem;
+    height: 0.8rem;
+}   
+
+/* forum.css dosyasının en sonuna ekleyin */
+
+/* --- SEKME (TAB) STİLLERİ --- */
+.admin-tabs {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    background-color: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--text-dark);
+    padding: 0.75rem 0.25rem;
+    margin-right: 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    transform: translateY(1px);
+}
+
+.tab-btn:hover {
+    color: var(--text-light);
+}
+
+.tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+.tab-panel {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+
+/* --- SÜRÜŞ KARTI STİLLERİ --- */
+.event-card {
+    background-color: var(--bg-light);
+    border-radius: 0.75rem;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.event-card-header {
+    padding: 1rem 1.5rem;
+    background-color: rgba(0,0,0,0.2);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.event-card-date {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-dark);
+}
+
+.event-card-date .day {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+}
+
+.event-card-date .month-year {
+    font-weight: 600;
+}
+
+.event-card-body {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+.event-card-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    background-color: rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.attendees-list {
+    display: flex;
+    align-items: center;
+}
+
+.attendee-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-light);
+    margin-left: -10px;
+    object-fit: cover;
+    background-color: var(--bg-dark);
+}
+
+.attendees-list .attendee-avatar:first-child {
+    margin-left: 0;
+}
+
+.attendee-more {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-left: -10px;
+    border: 2px solid var(--bg-light);
+}
+/* forum.css dosyasının en sonuna ekleyin */
+
+/* Yıldızların üzerine gelindiğinde interaktif aydınlatma efekti */
+#rating-stars:hover .star-icon {
+    color: #facc15; /* Tailwind yellow-400 */
+    transform: scale(1.1);
+}
+
+#rating-stars .star-icon:hover ~ .star-icon {
+    color: #6b7280; /* Tailwind gray-500 */
+    transform: scale(1);
+}
+/* forum.css dosyasının en sonuna ekleyin */
+
+/* --- En İyi Cevap Vurgulama Stili --- */
+.best-answer-highlight {
+    /* Yeşil bir çerçeve ile dikkat çeker */
+    border: 2px solid #22c55e; /* Tailwind green-500 */
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    padding-top: 2rem; /* Rozet için üstte yer açar */
+    background-color: rgba(34, 197, 94, 0.05); /* Çok hafif yeşil bir arka plan */
+    position: relative;
+    margin-top: 1.5rem !important; /* Diğer yorumlardan ayırmak için */
+    margin-bottom: 1.5rem !important;
+}
+
+/* Cevabın üzerine gelecek olan "Çözüm" rozeti */
+.best-answer-highlight::before {
+    content: 'YAZARIN SEÇTİĞİ ÇÖZÜM';
+    position: absolute;
+    top: -14px; /* Çerçevenin biraz üzerine çıkar */
+    left: 1rem;
+    background-color: #22c55e;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+/* forum.css dosyanızın en sonuna bu stilleri ekleyin */
+
+.thread-card {
+    cursor: pointer;
+}
+
+.thread-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    border-color: var(--primary);
+    box-shadow: 0 8px 25px rgba(var(--primary-rgb), 0.15);
+}
+
+.floating-label {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem; /* input padding ile aynı */
+    transform: translateY(-50%);
+    color: var(--text-dark);
+    background-color: var(--bg-light); /* input arkaplanı ile aynı */
+    padding: 0 0.25rem;
+    transition: all 0.2s ease-in-out;
+    pointer-events: none; /* Etiketin tıklamayı engellememesi için */
+}
+
+/* Input'a odaklanıldığında veya içinde veri varken etiketi yukarı taşı */
+.auth-input:focus ~ .floating-label,
+.auth-input:not(:placeholder-shown) ~ .floating-label {
+    top: 0;
+    left: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--primary);
+}
+
+/* Tailwind CSS peer class'ını kullanabilmek için, form elemanlarının bu sınıfa sahip olması gerekir */
+/* Eğer input'a `peer` class'ı eklediyseniz bu kurala gerek yok, ama referans için kalsın: */
+/* .auth-input:focus + .floating-label, 
+   .auth-input:valid + .floating-label { ... } */
+   @keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+}
+
+.skeleton-card {
+    background-color: var(--bg-light);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.skeleton {
+    background: linear-gradient(to right, 
+        var(--bg-dark) 20%, 
+        #4a5568 50%, /* slate-600 */
+        var(--bg-dark) 80%);
+    background-size: 2000px 100%;
+    animation: shimmer 2s infinite linear;
+    border-radius: 0.25rem;
+}
+
+.skeleton.h-12 { height: 3rem; }
+.skeleton.h-4 { height: 1rem; }
+.skeleton.w-12 { width: 3rem; }
+.skeleton.w-24 { width: 6rem; }
+.skeleton.w-full { width: 100%; }
+.skeleton.rounded-full { border-radius: 9999px; }
+/* --- En İyi Cevap Vurgulama Stili --- */
+.best-answer-highlight {
+    border: 2px solid #22c55e; /* Tailwind green-500 */
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    padding-top: 2rem; /* Rozet için üstte yer açar */
+    background-color: rgba(34, 197, 94, 0.05); /* Çok hafif yeşil bir arka plan */
+    position: relative;
+    margin-top: 1.5rem !important;
+    margin-bottom: 1.5rem !important;
+}
+
+/* Cevabın üzerine gelecek olan "Çözüm" rozeti */
+.best-answer-highlight::before {
+    content: 'YAZARIN SEÇTİĞİ ÇÖZÜM';
+    position: absolute;
+    top: -14px; /* Çerçevenin biraz üzerine çıkar */
+    left: 1rem;
+    background-color: #22c55e;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+/* --- Reaksiyon Sistemi Stilleri --- */
+.reaction-container {
+    position: relative;
+    display: inline-flex;
+}
+
+.reaction-popup {
+    position: absolute;
+    bottom: 100%; /* Butonun üzerinde çıksın */
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 0.75rem;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 9999px; /* Kapsül şeklinde */
+    padding: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease-out;
+}
+
+.reaction-popup.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.reaction-icon {
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.reaction-icon:hover {
+    transform: scale(1.3);
+}

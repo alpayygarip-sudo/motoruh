@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sürüş Detayı - MotoRuh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="surus-detay.css">
+    <link rel="stylesheet" href="comments.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="chat.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+</head>
+<body class="antialiased">
+    <div id="header-placeholder"></div>
+
+    <div id="event-header-image" class="event-header-image-section">
+        <div class="image-overlay"></div>
+        <div class="event-header-title-container">
+            <h1 id="event-detail-title" class="text-4xl md:text-5xl font-extrabold text-white text-center drop-shadow-lg"></h1>
+        </div>
+    </div>
+
+    <main class="container mx-auto px-4 py-8 relative -mt-32 z-10">
+        
+        <div class="sub-header-nav mb-8">
+            <a href="surusler.html" class="btn btn-secondary btn-sm flex items-center gap-2">
+                <i data-lucide="arrow-left"></i>
+                <span>Tüm Sürüşlere Geri Dön</span>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            
+            <div class="lg:col-span-3 space-y-8">
+                <div class="bg-slate-800 p-6 rounded-lg shadow-lg">
+                    <div class="flex justify-between items-center mb-4 flex-wrap gap-4">
+                         <h2 class="text-2xl font-bold">Açıklama ve Rota Detayları</h2>
+                         <div id="route-summary" class="route-summary"></div>
+                    </div>
+                    <p id="event-description" class="text-gray-300 leading-relaxed"></p>
+                </div>
+                
+                <div class="bg-slate-800 p-6 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-bold mb-4">Etkileşimli Rota Haritası</h2>
+                    <div id="event-map" class="map-container"></div>
+                </div>
+
+                <div class="bg-slate-800 p-6 rounded-lg shadow-lg">
+                    <section id="comments-section">
+                        <h2 class="text-2xl font-bold mb-6 border-b border-slate-700 pb-3">
+                            <span id="comment-count">0</span> Yorum
+                        </h2>
+                        <div id="new-comment-container" class="mb-8"></div>
+                        <div id="comments-list" class="space-y-6"></div>
+                    </section>
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-1">
+                <div class="sticky top-24 space-y-8">
+                    <div id="join-leave-container" class="bg-slate-800 p-6 rounded-lg shadow-lg"></div>
+                    <div class="bg-slate-800 p-6 rounded-lg shadow-lg">
+                        <h2 class="text-2xl font-bold mb-4">Katılımcılar</h2>
+                        <div id="attendees-list" class="attendees-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+    
+    <div id="chat-container"></div>
+    <button id="scroll-to-top" class="btn btn-primary"> <i data-lucide="arrow-up"></i> </button>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="common.js" type="module"></script>
+    <script src="surus-detay-script.js" type="module"></script> 
+</body>
+</html>

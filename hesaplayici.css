@@ -1,0 +1,194 @@
+/* Genel Kutu Stilleri */
+.calculator-box {
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* YENİ: Kutulara hover efekti eklendi */
+.calculator-box:hover {
+    border-color: rgba(var(--primary-rgb), 0.5);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.box-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+}
+
+.box-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.box-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-top: 0.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.input-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+/* GÜNCELLENDİ: Özet Kartları daha renkli hale getirildi */
+.summary-card {
+    background: linear-gradient(145deg, #1e293b, #11151c); /* Hafif gradyan eklendi */
+    padding: 1.5rem;
+    border-radius: 1rem;
+    text-align: center;
+    border-top: 4px solid transparent; /* Renkli üst kenarlık için alan */
+    transition: transform 0.3s ease;
+}
+.summary-card:hover {
+    transform: translateY(-5px);
+}
+
+.summary-card p {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.summary-card h3 {
+    font-family: 'Russo One', sans-serif;
+    font-size: 2.5rem;
+    color: white;
+}
+
+/* YENİ: Her kart için özel renkler */
+.summary-card.total-cost {
+    border-top-color: var(--primary); /* Turuncu */
+}
+.summary-card.cost-per-km {
+    border-top-color: #22c55e; /* Yeşil */
+}
+.summary-card.tasks-todo {
+    border-top-color: var(--secondary); /* Parlak Mavi */
+}
+.summary-card.current-km h3 {
+    color: var(--secondary);
+}
+
+/* Bilgi Kutusu */
+.info-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: rgba(56, 189, 248, 0.1);
+    border: 1px solid var(--secondary);
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    color: var(--secondary);
+}
+.info-box i {
+    flex-shrink: 0;
+}
+
+/* GÜNCELLENDİ: Açılır/Kapanır (Accordion) Menü Stilleri daha canlı hale getirildi */
+.accordion-item {
+    background-color: transparent;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+.accordion-item.open {
+    box-shadow: 0 0 25px rgba(var(--primary-rgb), 0.2); /* Açıkken turuncu parlama */
+    border-color: var(--primary);
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    background-color: var(--bg-light);
+    transition: background-color 0.2s ease;
+}
+.accordion-header:hover {
+    background-color: #30363D;
+}
+.accordion-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+}
+.accordion-header .icon {
+    transition: transform 0.3s ease;
+    color: var(--primary);
+}
+.accordion-item.open .accordion-header .icon {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+    padding: 0 1.5rem;
+    background-color: rgba(13, 17, 23, 0.5); /* Hafif şeffaf arka plan */
+}
+
+.accordion-item.open .accordion-content {
+    padding: 1rem 1.5rem;
+}
+
+.service-item {
+    padding: 1rem 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+.service-item:last-child {
+    border-bottom: none;
+}
+
+/* GÜNCELLENDİ: "Yapıldı" butonu daha belirgin */
+.done-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--secondary);
+    color: var(--bg-dark);
+    border: none;
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.done-button:hover {
+    background-color: #67e8f9;
+    transform: scale(1.05);
+}
+
+.done-button.completed {
+    background-color: #166534;
+    color: #bbf7d0;
+    cursor: not-allowed;
+    transform: scale(1);
+}
+
+/* Animasyon: Sonuçlar göründüğünde */
+#results-wrapper.visible {
+    display: block;
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

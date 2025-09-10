@@ -1,0 +1,109 @@
+<header class="bg-transparent backdrop-blur-sm z-50 shadow-lg shadow-black/20 sticky top-0">
+  <div class="container mx-auto px-4 py-4 flex justify-between items-center relative">
+
+    <!-- Mobil Header -->
+    <div class="flex w-full items-center justify-between lg:hidden">
+      
+      <!-- Sol taraf: Hamburger + Ay -->
+      <div class="flex items-center gap-2">
+        <button id="mobile-menu-btn" class="btn btn-icon">
+          <i data-lucide="menu"></i>
+        </button>
+        <button id="theme-toggle-btn" class="btn btn-icon" title="Temayı Değiştir">
+          <i data-lucide="moon" id="theme-icon-moon"></i>
+          <i data-lucide="sun" id="theme-icon-sun" class="hidden"></i>
+        </button>
+      </div>
+
+      <!-- Orta: MotoRuh -->
+      <a href="index.html" id="logo-link" class="font-logo text-2xl tracking-wider text-white cursor-pointer">
+        Moto<span class="text-orange-500">Ruh</span>
+      </a>
+
+      <!-- Sağ taraf: Bildirim + Profil -->
+      <div class="flex items-center gap-2">
+        <button id="notification-bell" class="btn btn-icon">
+          <i data-lucide="bell"></i>
+          <span id="notification-count" class="hidden">0</span>
+        </button>
+        <div id="user-profile-area" class="relative dropdown">
+          <button id="user-profile-btn" class="btn btn-icon">
+            <i data-lucide="user-circle-2"></i>
+          </button>
+          <div id="user-profile-menu" class="dropdown-menu">
+            <a href="profil.html" class="dropdown-item">Dijital Garajım</a>
+            <a href="login.html" class="dropdown-item">Giriş Yap</a>
+            <a href="register.html" class="dropdown-item">Kayıt Ol</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Header -->
+    <div class="hidden lg:flex justify-between items-center w-full">
+      
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <a href="index.html" id="logo-link" class="font-logo text-4xl tracking-wider text-white cursor-pointer">
+          Moto<span class="text-orange-500">Ruh</span>
+        </a>
+      </div>
+
+      <!-- Orta Menü -->
+      <nav class="flex items-center gap-8 text-gray-300 font-semibold">
+        <a href="forum.html" class="nav-link-main">FORUM</a>
+        
+        <div class="dropdown">
+          <button class="nav-link-main dropdown-toggle">
+            <span>KEŞFET</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+          </button>
+          <div class="dropdown-menu">
+            <a href="videos.html" class="dropdown-item">Video Galeri</a>
+            <a href="find-my-moto.html" class="dropdown-item">Sana Uygun Motoru Bul</a>
+            <a href="advanced-search.html" class="dropdown-item">Detaylı Arama</a>
+          </div>
+        </div>
+
+        <a href="bakim-hesaplayici.html" class="nav-link-main">HESAPLAYICI</a>
+        <a href="blog.html" class="nav-link-main">BLOG</a>
+        <a href="service-locator.html" class="nav-link-main">YEDEK PARÇACILAR</a>
+      </nav>
+
+      <!-- Sağ Butonlar -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle-btn" class="btn btn-icon" title="Temayı Değiştir">
+          <i data-lucide="moon" id="theme-icon-moon"></i>
+          <i data-lucide="sun" id="theme-icon-sun" class="hidden"></i>
+        </button>
+
+        <button id="notification-bell" class="btn btn-icon">
+          <i data-lucide="bell"></i>
+          <span id="notification-count" class="hidden">0</span>
+        </button>
+
+        <div id="user-profile-area" class="relative dropdown">
+          <button id="user-profile-btn" class="btn btn-icon">
+            <i data-lucide="user-circle-2"></i>
+          </button>
+          <div id="user-profile-menu" class="dropdown-menu">
+            <a href="profil.html" class="dropdown-item">Dijital Garajım</a>
+            <a href="login.html" class="dropdown-item">Giriş Yap</a>
+            <a href="register.html" class="dropdown-item">Kayıt Ol</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menü Paneli -->
+  <div id="mobile-menu-panel" class="mobile-menu lg:hidden">
+    <nav class="flex flex-col items-center gap-8 text-gray-300 font-semibold text-2xl p-8">
+      <a href="forum.html" class="nav-link-main">FORUM</a>
+      <a href="videos.html" class="nav-link-main">VİDEO GALERİ</a>
+      <a href="find-my-moto.html" class="nav-link-main">MOTORUNU BUL</a>
+      <a href="blog.html" class="nav-link-main">BLOG</a>
+      <a href="service-locator.html" class="nav-link-main">YEDEK PARÇACILAR</a>
+    </nav>
+  </div>
+</header>

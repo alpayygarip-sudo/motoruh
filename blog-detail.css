@@ -1,0 +1,123 @@
+/* ==================================================================
+   YENİ BLOG DETAY TASARIMI: MİNİMAL VE ODAKLANMIŞ
+   ================================================================== */
+
+/* Ana Yerleşim */
+.blog-layout {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobil için tek sütun */
+    gap: 3rem;
+}
+
+@media (min-width: 1024px) { /* lg ve üzeri ekranlarda */
+    .blog-layout {
+        /* Ana içerik daha geniş, kenar çubuğu daha dar */
+        grid-template-columns: 3fr 1fr;
+    }
+}
+
+/* Ana Yazı İçeriği */
+.blog-content {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Yazı Başlık Görseli */
+.post-image {
+    width: 100%;
+    max-height: 500px; /* Görselin çok uzamasını engeller */
+    object-fit: cover;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+/* Yazar, Tarih gibi Meta Bilgiler */
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+.post-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Ana Yazı Başlığı */
+.post-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.5rem;
+    line-height: 1.2;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+@media (min-width: 768px) {
+    .post-title {
+        font-size: 3.5rem;
+    }
+}
+
+/* Yazı İçeriği (Paragraflar, başlıklar vb.) */
+.post-body {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.9; /* Okunabilirlik için satır aralığı */
+    color: var(--text-dark);
+}
+
+.post-body > * + * {
+    margin-top: 1.5rem; /* Paragraflar arasına boşluk ekler */
+}
+
+.post-body h2 {
+    font-size: 1.8rem;
+    color: var(--text-light);
+    font-family: 'Oswald', sans-serif;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.post-body blockquote {
+    font-style: italic;
+    color: var(--text-light);
+    padding-left: 1.5rem;
+    border-left: 4px solid var(--primary);
+}
+
+/* Kenar Çubuğu (Sidebar) */
+.blog-sidebar {
+    position: sticky;
+    top: 6rem; /* Header'dan sonra yapışması için */
+    align-self: start; /* Kendi içeriği kadar yer kaplamasını sağlar */
+}
+
+.sidebar-widget {
+    background-color: var(--bg-light);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border-color);
+}
+
+.widget-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Animasyon */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

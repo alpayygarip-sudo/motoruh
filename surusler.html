@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sürüşler ve Etkinlikler - MotoRuh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="surusler.css"> 
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="chat.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="antialiased">
+    <div id="header-placeholder"></div>
+
+    <main class="container mx-auto px-4 py-8">
+        <div class="mb-6">
+            <button id="back-button" class="btn btn-secondary btn-sm flex items-center gap-2">
+                <i data-lucide="arrow-left"></i> Geri Dön
+            </button>
+        </div>
+
+        <header class="page-header">
+            <h1 class="text-4xl font-bold text-white">Sürüşler ve Etkinlikler</h1>
+            <p class="text-lg text-gray-400 mt-2">Toplulukla buluş, yeni rotalar keşfet!</p>
+        </header>
+
+        <div class="controls-bar">
+            <div class="filter-container">
+                <div class="search-wrapper">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="search" id="search-input" class="modern-input search-input" placeholder="Sürüş adıyla ara...">
+                </div>
+                <select id="filter-city" class="modern-input city-filter">
+                    <option value="all">Tüm Şehirler</option>
+                    <option value="İstanbul">İstanbul</option>
+                    <option value="Ankara">Ankara</option>
+                    <option value="İzmir">İzmir</option>
+                    <option value="Bursa">Bursa</option>
+                    <option value="Antalya">Antalya</option>
+                    <option value="Diğer">Diğer</option>
+                </select>
+            </div>
+            <button id="show-create-event-form-btn" class="btn btn-primary h-12">
+                <i data-lucide="plus"></i>
+                <span>Sürüş Planla</span>
+            </button>
+        </div>
+        
+        <section id="create-event-section" class="create-event-section hidden">
+            <form id="new-event-form">
+                <div class="form-layout-grid">
+                    <div id="event-title-wrapper">
+                        <label for="event-name">Sürüş Başlığı</label>
+                        <input type="text" id="event-name" class="modern-input" required placeholder="Dikkat çekici bir başlık girin...">
+                    </div>
+
+                    <div id="event-image-wrapper">
+                        <label for="event-image-input">Sürüş Görseli (Zorunlu)</label>
+                        <img id="event-image-preview" src="https://placehold.co/400/2d2d2d/6b7280?text=Görsel+Seç" class="event-image-preview" alt="Sürüş görseli önizleme">
+                        <input type="file" id="event-image-input" class="hidden" accept="image/*" required>
+                    </div>
+
+                    <div id="event-description-wrapper">
+                        <label for="event-description">Açıklama ve Detaylar</label>
+                        <textarea id="event-description" rows="1" class="modern-input auto-resize-textarea" required placeholder="Sürüş temposu, mola yerleri..."></textarea>
+                    </div>
+
+                    <div id="start-point-wrapper">
+                        <label>1. Başlangıç Noktası (Haritaya tıkla)</label>
+                        <div id="start-point-map" class="map-box mt-2"></div>
+                    </div>
+                    
+                    <div id="end-point-wrapper">
+                        <label>2. Varış Noktası (Haritaya tıkla)</label>
+                        <div id="end-point-map" class="map-box mt-2"></div>
+                    </div>
+
+                    <div id="start-address-wrapper">
+                        <input type="text" id="start-address-input" class="modern-input" placeholder="Başlangıç adresi..." required>
+                    </div>
+
+                    <div id="end-address-wrapper">
+                        <input type="text" id="end-address-input" class="modern-input" placeholder="Varış adresi..." required>
+                    </div>
+
+                    <div id="details-footer-wrapper">
+                        <div>
+                            <label for="event-date">Tarih ve Saat</label>
+                            <input type="datetime-local" id="event-date" class="modern-input" required>
+                        </div>
+                        <div>
+                            <label>Maksimum Kişi Sayısı</label>
+                            <div class="attendee-counter">
+                                <button type="button" class="counter-btn" data-action="decrement">-</button>
+                                <input type="text" id="event-max-attendees" class="counter-display" value="10" readonly>
+                                <button type="button" class="counter-btn" data-action="increment">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="buttons-footer-wrapper">
+                        <button type="button" id="cancel-event-btn" class="btn btn-secondary">Vazgeç</button>
+                        <button type="submit" class="btn btn-primary">Sürüşü Yayınla</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="mt-8">
+            <h2 class="text-3xl font-bold mb-6 text-orange-500">Yaklaşan Sürüşler</h2>
+            <div id="upcoming-events-grid" class="events-grid"></div>
+        </section>
+
+        <section class="mt-12">
+            <h2 class="text-3xl font-bold mb-6 text-gray-400">Geçmiş Sürüşler</h2>
+            <div id="past-events-grid" class="events-grid"></div>
+        </section>
+    </main>
+    
+    <div id="chat-container"></div>
+    <button id="scroll-to-top" class="btn btn-primary"> <i data-lucide="arrow-up"></i> </button>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="common.js" type="module"></script>
+    <script src="surusler-script.js" type="module"></script> 
+</body>
+</html>

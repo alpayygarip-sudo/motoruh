@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetici Paneli - MotoRuh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js Kütüphanesi -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css"> 
+</head>
+<body class="antialiased">
+    <header class="bg-slate-900 shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="font-logo text-3xl tracking-wider text-white">Moto<span class="text-orange-500">Ruh</span> Yönetim Paneli</h1>
+            <a href="index.html" class="btn btn-secondary">
+                <i data-lucide="home"></i>
+                <span>Ana Siteye Dön</span>
+            </a>
+        </div>
+    </header>
+    <main class="container mx-auto px-4 py-8">
+        
+        <div id="admin-notifications" class="mb-6">
+            <!-- Bildirimler buraya JavaScript ile eklenecek -->
+        </div>
+
+        <div class="admin-tabs mb-6">
+            <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+            <button class="tab-btn" data-tab="users">Kullanıcıları Yönet</button>
+            <button class="tab-btn" data-tab="topics">Konuları Yönet</button>
+            <button class="tab-btn" data-tab="services">Servis Onay <span id="pending-services-count" class="notification-badge hidden">0</span></button>
+            <button class="tab-btn" data-tab="log">Aktivite Kayıt Defteri</button>
+        </div>
+
+        <div>
+            <!-- Dashboard Paneli -->
+            <div id="dashboard-panel" class="tab-panel active">
+                <h2 class="text-2xl font-bold mb-6">Genel Bakış</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Stat Kartı 1: Toplam Kullanıcı -->
+                    <div class="stat-card bg-blue-500/20 border-blue-500 animate-fade-in">
+                        <div>
+                            <p class="text-sm font-bold text-gray-400">TOPLAM KULLANICI</p>
+                            <span id="stat-total-users" class="text-4xl font-black text-white">0</span>
+                        </div>
+                        <i data-lucide="users" class="stat-icon"></i>
+                    </div>
+                    <!-- Stat Kartı 2: Toplam Konu -->
+                    <div class="stat-card bg-green-500/20 border-green-500 animate-fade-in animation-delay-100">
+                        <div>
+                            <p class="text-sm font-bold text-gray-400">TOPLAM KONU</p>
+                            <span id="stat-total-threads" class="text-4xl font-black text-white">0</span>
+                        </div>
+                        <i data-lucide="file-text" class="stat-icon"></i>
+                    </div>
+                    <!-- Stat Kartı 3: Toplam Yorum -->
+                    <div class="stat-card bg-orange-500/20 border-orange-500 animate-fade-in animation-delay-200">
+                        <div>
+                            <p class="text-sm font-bold text-gray-400">TOPLAM YORUM</p>
+                            <span id="stat-total-comments" class="text-4xl font-black text-white">0</span>
+                        </div>
+                        <i data-lucide="message-square" class="stat-icon"></i>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-slate-800/50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4">Son 7 Gündeki Yeni Kullanıcı Kayıtları</h3>
+                    <div>
+                        <canvas id="user-registration-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-slate-800/50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold mb-4">En Aktif Üyeler</h3>
+                        <div id="dashboard-active-users" class="space-y-4"></div>
+                    </div>
+                    <div class="bg-slate-800/50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold mb-4">En Popüler Konular</h3>
+                        <div id="dashboard-popular-threads" class="space-y-4"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diğer Paneller -->
+            <div id="users-panel" class="tab-panel">
+                <h2 class="text-2xl font-bold mb-6">Kullanıcı Listesi</h2>
+                <div id="user-management-list" class="space-y-4"></div>
+            </div>
+
+            <div id="topics-panel" class="tab-panel">
+                <h2 class="text-2xl font-bold mb-6">Konu Listesi</h2>
+                <div id="content-management-list" class="space-y-4"></div>
+            </div>
+
+            <div id="services-panel" class="tab-panel">
+                <h2 class="text-2xl font-bold mb-6">Onay Bekleyen Servis Önerileri</h2>
+                <div id="pending-services-container" class="space-y-4"></div>
+            </div>
+
+            <div id="log-panel" class="tab-panel">
+                <h2 class="text-2xl font-bold mb-6">Site Aktivite Kayıtları</h2>
+                <div id="activity-log-list" class="space-y-2"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Revizyon Talebi Modalı -->
+    <div id="revision-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl">
+            <form id="revision-form" class="p-8 space-y-4">
+                <h3 class="text-2xl font-bold text-orange-500 mb-4">Düzeltme Talebi Gönder</h3>
+                <div>
+                    <label for="revision-reason" class="block text-sm font-medium text-gray-300 mb-1">Düzeltme Nedeni:</label>
+                    <textarea id="revision-reason" rows="4" class="modern-textarea w-full bg-slate-800 border border-slate-700 rounded-md p-2" required placeholder="Kullanıcıya iletilecek düzeltme nedenini açıkça yazın..."></textarea>
+                </div>
+                <div class="pt-4 flex justify-end gap-4">
+                    <button type="button" id="cancel-revision-btn" class="btn btn-secondary">İptal</button>
+                    <button type="submit" class="btn btn-primary">Talebi Gönder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="cost-calculator-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+    <div class="modal-enter bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl relative">
+        <div class="p-8">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <h3 class="text-2xl font-bold text-orange-500">Yıllık Bakım Maliyeti Hesaplayıcı</h3>
+                    <p id="calculator-moto-name" class="text-gray-400"></p>
+                </div>
+                <button type="button" id="close-calculator-modal-btn" class="text-gray-400 hover:text-white">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="my-6">
+                <label for="km-slider" class="block font-medium text-gray-300 mb-2">Yılda Tahmini Kaç Km Yapıyorsun?</label>
+                <input type="range" id="km-slider" min="1000" max="50000" step="1000" value="10000" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                <div class="text-center text-2xl font-bold text-white mt-2"><span id="km-value">10,000</span> km</div>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t border-slate-700">
+                <div class="flex justify-between items-center text-lg"><span class="text-gray-400">Tahmini Yağ/Filtre Değişimi:</span><span id="cost-oil" class="font-bold text-white">... TL</span></div>
+                <div class="flex justify-between items-center text-lg"><span class="text-gray-400">Tahmini Periyodik Servis:</span><span id="cost-service" class="font-bold text-white">... TL</span></div>
+                <div class="flex justify-between items-center text-xl mt-4 pt-3 border-t border-slate-600"><span class="font-bold text-orange-500">TOPLAM TAHMİNİ YILLIK MASRAF:</span><span id="cost-total" class="font-bold text-orange-500">... TL</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="admin.js" type="module"></script>
+</body>
+</html>

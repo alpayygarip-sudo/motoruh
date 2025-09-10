@@ -1,0 +1,211 @@
+/* Ana Gönderi (OP) ve Yorum Stilleri */
+.post-layout {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .post-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Yazar Bilgi Paneli */
+.author-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .author-panel {
+        flex-direction: row;
+        gap: 1rem;
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+        background-color: transparent;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .author-panel .author-avatar {
+        width: 48px;
+        height: 48px;
+    }
+    .author-panel .author-details {
+        text-align: left;
+    }
+}
+
+.author-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--border-color);
+}
+
+.author-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+.author-rank {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-top: 0.25rem;
+}
+
+.author-join-date {
+    font-size: 0.75rem;
+    color: var(--text-dark);
+    margin-top: 0.5rem;
+}
+
+/* İçerik Alanı */
+.post-content-container {
+    background-color: var(--bg-light);
+    border-radius: 0.75rem;
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.post-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.post-date {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.post-body {
+    line-height: 1.8;
+    color: var(--text-light);
+}
+
+.post-body h1, .post-body h2, .post-body h3 {
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.post-body p {
+    margin-bottom: 1rem;
+}
+
+.post-images {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.post-image-item img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.post-image-item img:hover {
+    transform: scale(1.05);
+}
+
+
+.post-footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end; /* Butonları sağa hizala */
+    gap: 0.75rem; /* Butonlar arası boşluk */
+}
+
+.post-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+.post-action-btn:hover {
+    background-color: var(--bg-dark);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.post-action-btn.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.post-action-btn .like-count {
+    min-width: 1.25rem; /* Tek haneli sayılar için hizalama */
+    text-align: center;
+}
+
+/* Breadcrumb stilleri */
+#breadcrumb-container a {
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+#breadcrumb-container a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+/* Yorumlar */
+.comment-container {
+    padding-left: 2rem;
+    border-left: 2px solid var(--border-color);
+}
+
+.comment-container .post-layout {
+    grid-template-columns: 100px 1fr;
+    gap: 1.25rem;
+}
+
+.comment-container .author-avatar {
+    width: 50px;
+    height: 50px;
+}
+
+.comment-container .post-content-container {
+    padding: 1.5rem;
+}
+
+/* konu-detay.css dosyasının sonuna ekleyin */
+
+.reply-form-container {
+    padding: 1rem 0 1rem 2rem;
+    margin-top: 1rem;
+    background-color: rgba(0,0,0,0.1);
+    border-radius: 0.5rem;
+}
+
+.replies-container {
+    margin-top: 1.5rem;
+    padding-left: 2.5rem;
+    border-left: 2px solid var(--border-color);
+}

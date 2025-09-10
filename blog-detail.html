@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - MotoRuh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="blog-detail.css"> </head>
+<body class="antialiased">
+    <div id="notification-container"></div>
+    <div id="header-placeholder"></div>
+
+    <main class="container mx-auto px-4 py-8 lg:py-12">
+        <div class="blog-layout">
+            <article id="blog-post-content" class="blog-content"></article>
+
+            <aside id="blog-sidebar" class="blog-sidebar"></aside>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="data.js" type="module"></script>
+    <script src="utils.js" type="module"></script>
+    <script src="common.js" type="module"></script>
+    <script src="blog-detail.js" type="module"></script>
+</body>
+</html>

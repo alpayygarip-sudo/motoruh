@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motosiklet Teknolojileri - MotoRuh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tech-details.css"> 
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body class="antialiased">
+    <div id="notification-container"></div>
+    <div id="header-placeholder"></div>
+
+    <main class="container mx-auto px-4 pt-16 pb-16">
+        <div class="bg-black/40 rounded-2xl p-8">
+            <h1 class="text-4xl font-bold border-l-4 border-orange-500 pl-4 mb-8">Motosiklet Teknolojileri ve Kavramları</h1>
+
+            <section id="calisma-prensibi" class="mb-12 scroll-mt-24">
+                <h2 class="text-3xl font-bold mb-4">Motosikletin Çalışma Prensibi</h2>
+                <div class="space-y-4 text-lg leading-relaxed text-gray-300">
+                    <p>Bir motosikleti çalıştırmak, bir dizi hassas ve eş zamanlı olayın gerçekleşmesiyle mümkün olur. Marşa bastığınız anda aküden gelen elektrik marş motorunu döndürür. Bu hareket, pistonları silindirler içinde hareket ettirerek motorun 4 zamanlı (emme, sıkıştırma, ateşleme, egzoz) döngüsünü başlatır. Bu döngü, yakıtın yanmasıyla elde edilen enerjiyi tekerleklere iletilecek mekanik güce dönüştürür.</p>
+                </div>
+            </section>
+            
+            <div class="border-b border-slate-700 my-12"></div>
+
+            <section id="abs-durumu" class="mb-12 scroll-mt-24">
+                <h2 class="text-3xl font-bold mb-4">ABS (Kilitlenmeyi Önleyici Fren Sistemi)</h2>
+                <div class="text-lg leading-relaxed text-gray-300">
+                   <p>ABS, ani ve sert frenlemelerde tekerleklerin kilitlenmesini önleyerek sürücünün kontrolünü kaybetmesini engelleyen hayati bir güvenlik sistemidir. Sensörler aracılığıyla tekerleklerin dönüş hızını sürekli olarak izler. Eğer bir tekerlek kilitlenmeye başlarsa, ABS devreye girerek fren basıncını saniyede defalarca otomatik olarak azaltıp artırır ve tekerleğin dönmesini sağlar. Bu, özellikle kaygan zeminlerde ve panik frenlemelerinde duruş mesafesini kısaltır.</p>
+                </div>
+            </section>
+
+            <div class="border-b border-slate-700 my-12"></div>
+
+             <section id="kaydirmali-debriyaj" class="mb-12 scroll-mt-24">
+                <h2 class="text-3xl font-bold mb-4">Kaydırmalı Debriyaj (Slipper Clutch)</h2>
+                <div class="text-lg leading-relaxed text-gray-300">
+                   <p>Kaydırmalı debriyaj, özellikle yüksek performanslı motosikletlerde bulunan gelişmiş bir sistemdir. Temel görevi, sürücü sert bir şekilde vites küçülttüğünde motor frenlemesinin neden olduğu aşırı torku emerek arka tekerleğin kilitlenmesini veya zıplamasını (wheel hop) önlemektir. Bu, özellikle viraj girişlerinde daha fazla güvenlik ve stabilite sunar.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <button id="scroll-to-top" class="btn btn-primary">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="utils.js" type="module"></script>
+    <script src="common.js" type="module"></script>
+    <script src="tech-details.js" type="module"></script>
+</body>
+</html>

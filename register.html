@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt Ol - MotoRuh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body class="antialiased">
+    <div id="header-placeholder"></div>
+
+    <main class="container mx-auto px-4 py-16 flex items-center justify-center min-h-screen">
+        <div class="w-full max-w-md">
+            <div class="bg-slate-800 rounded-2xl shadow-2xl p-8">
+                <h2 class="text-3xl font-bold text-center text-orange-500 mb-2">Hesap Oluştur</h2>
+                <p class="text-center text-slate-400 mb-8">MotoRuh topluluğuna katılın!</p>
+                <form id="register-form">
+                    <div class="mb-4">
+                        <label for="username" class="block text-slate-300 text-sm font-bold mb-2">Kullanıcı Adı</label>
+                        <input type="text" id="username" name="username" class="w-full bg-slate-700 text-white border border-slate-600 rounded-lg p-3 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-slate-300 text-sm font-bold mb-2">E-posta Adresi</label>
+                        <input type="email" id="email" name="email" class="w-full bg-slate-700 text-white border border-slate-600 rounded-lg p-3 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="password" class="block text-slate-300 text-sm font-bold mb-2">Şifre</label>
+                        <input type="password" id="password" name="password" class="w-full bg-slate-700 text-white border border-slate-600 rounded-lg p-3 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500" required>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <button type="submit" class="btn btn-primary w-full">
+                            Kayıt Ol
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <p class="text-center text-slate-500 text-xs mt-4">
+                Zaten bir hesabın var mı? <a href="login.html" class="text-orange-500 hover:underline">Giriş Yap</a>
+            </p>
+        </div>
+    </main>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="common.js" type="module"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('register-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Burada normalde sunucuya kayıt isteği gönderilir.
+                // Biz şimdilik başarılı bir kayıt olduğunu varsayıyoruz.
+                alert('Kayıt başarılı! Foruma yönlendiriliyorsunuz.');
+                window.location.href = 'forum.html'; // Foruma yönlendir
+            });
+        });
+    </script>
+</body>
+</html>

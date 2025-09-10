@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoRuh - Motosiklet Bilgi ve Karşılaştırma Platformu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+     <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+</head>
+<body class="antialiased " >
+    <div id="notification-container"></div>
+    <div id="header-placeholder"></div>
+
+    <header class="hero-section relative w-full flex items-center justify-center overflow-hidden">
+        
+        <div class="absolute inset-0 z-[-1]">
+            <video autoplay muted loop playsinline class="w-full h-full object-cover">
+                <source src="videos/hero-bg.mp4" type="video/mp4">
+                <img src="images/hero_fallback.jpg" class="w-full h-full object-cover" alt="Motosiklet sürüşü">
+            </video>
+        </div>
+
+        <div class="bg-black/60 p-8 rounded-lg text-center">
+            <h1 class="hero-title text-5xl md:text-7xl font-bold"></h1>
+            <p class="hero-subtitle text-lg md:text-xl mt-6 mb-10 text-gray-300">Hayalindeki motosiklete bir tık uzaktasın. Keşfet, Karşılaştır, Paylaş.</p>
+            <div class="hero-buttons flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="find-my-moto.html" class="btn btn-primary btn-lg">
+                    <i data-lucide="compass"></i>
+                    <span>Motorunu Bul</span>
+                </a>
+                <a href="videos.html" class="btn btn-secondary btn-lg">
+                    <i data-lucide="search"></i>
+                    <span>Detaylı Arama</span>
+                </a>
+            </div>
+        </div>
+        <button id="scroll-down-btn" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white text-opacity-70 hover:text-opacity-100 transition-opacity">
+            <i data-lucide="chevrons-down" class="w-10 h-10 animate-bounce"></i>
+        </button>
+        
+    </header>
+    
+    <main id="app-root" class="container mx-auto px-4 pt-16 pb-16">
+        <section id="video-hub-section" class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="section-title text-4xl font-bold text-white">Video Merkezi</h2>
+                    <p class="text-lg text-slate-400 mt-4 max-w-3xl mx-auto">En popüler test sürüşlerine göz atın veya ilgilendiğiniz kategoriye doğrudan dalış yapın.</p>
+                </div>
+        
+                <div id="video-type-selection-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                </div>
+        
+                <div class="text-center my-12">
+                    <h2 class="section-title text-4xl font-bold text-white">Öne Çıkan Videolar</h2>
+                    <p class="text-lg text-slate-400 mt-4 max-w-3xl mx-auto">Haftanın en çok izlenen videolarını izle</p>
+                </div>
+
+                <div id="featured-videos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="w-full h-80 bg-slate-800 rounded-2xl animate-pulse"></div>
+                    <div class="w-full h-80 bg-slate-800 rounded-2xl animate-pulse"></div>
+                    <div class="w-full h-80 bg-slate-800 rounded-2xl animate-pulse"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="selection-engine" class="py-16 relative">
+            <div class="container mx-auto px-4">
+                <button id="selection-back-btn" class="selection-back-btn hidden">
+                    <i data-lucide="arrow-left"></i>
+                </button>
+                <h2 id="selection-title" class="section-title text-4xl font-bold mb-12 text-center text-white">1. Motosiklet Tipini Seç</h2>
+                <div id="page-container" class="relative overflow-hidden w-full mx-auto p-6 bg-slate-800 rounded-lg shadow-xl" style="min-height: 400px;">
+
+  <!-- Mobile Swiper -->
+  <div class="swiper mySwiper block md:hidden">
+    <div class="swiper-wrapper">
+
+      <!-- Racing -->
+      <div class="swiper-slide">
+        <div class="card bg-slate-700 rounded-xl shadow-lg overflow-hidden">
+          <img src="images/types/racing.jpg" alt="Racing" class="w-full h-40 object-cover">
+          <div class="p-4 text-center">
+            <h3 class="text-xl font-bold text-white">Racing</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Naked -->
+      <div class="swiper-slide">
+        <div class="card bg-slate-700 rounded-xl shadow-lg overflow-hidden">
+          <img src="images/types/naked.jpg" alt="Naked" class="w-full h-40 object-cover">
+          <div class="p-4 text-center">
+            <h3 class="text-xl font-bold text-white">Naked</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scooter -->
+      <div class="swiper-slide">
+        <div class="card bg-slate-700 rounded-xl shadow-lg overflow-hidden">
+          <img src="images/types/scooter.jpg" alt="Scooter" class="w-full h-40 object-cover">
+          <div class="p-4 text-center">
+            <h3 class="text-xl font-bold text-white">Scooter</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Touring -->
+      <div class="swiper-slide">
+        <div class="card bg-slate-700 rounded-xl shadow-lg overflow-hidden">
+          <img src="images/types/touring.jpg" alt="Touring" class="w-full h-40 object-cover">
+          <div class="p-4 text-center">
+            <h3 class="text-xl font-bold text-white">Touring</h3>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <!-- Desktop Grid (eski stil korunuyor) -->
+  <div id="desktop-type-grid" class="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Burada senin eski script.js tarafından oluşturulan kartlar kalacak -->
+  </div>
+
+</div>
+
+            </div>
+        </section>
+
+        <section id="blog-news-section" class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="section-title text-4xl font-bold text-white">Haberler & İncelemeler</h2>
+                    <p class="text-lg text-slate-400 mt-2">Sektörden en güncel haberler ve uzman görüşleri.</p>
+                </div>
+        
+                <div id="magazine-layout-grid" class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                    <div id="featured-post-container" class="lg:col-span-3">
+                        <div class="w-full h-[520px] bg-slate-800 rounded-2xl animate-pulse"></div>
+                    </div>
+                    <div id="secondary-posts-container" class="lg:col-span-2 flex flex-col gap-8">
+                        <div class="w-full h-full min-h-[244px] bg-slate-800 rounded-2xl animate-pulse"></div>
+                        <div class="w-full h-full min-h-[244px] bg-slate-800 rounded-2xl animate-pulse"></div>
+                    </div>
+                </div>
+        
+                <div class="text-center mt-12">
+                    <a href="blog.html" class="btn btn-primary btn-lg">Tüm Haberleri ve Blogları Gör</a>
+                </div>
+            </div>
+        </section>
+
+       <section id="motw-cta-section" class="mt-24"></section>
+    </main>
+    
+    <div id="comparison-bar" class="fixed bottom-0 left-1/2 w-full max-w-4xl bg-slate-900/80 backdrop-blur-sm border-t-2 border-orange-500 shadow-2xl rounded-t-lg z-50">
+        <button id="comparison-toggle" class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900/80 backdrop-blur-sm px-4 py-1 rounded-t-lg text-white">
+            <i data-lucide="chevrons-up" class="w-6 h-6"></i>
+        </button>
+        <div class="p-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="font-bold text-lg text-white">Karşılaştırma Listesi</span>
+                <span id="comparison-count" class="bg-orange-500 text-white font-bold text-sm w-6 h-6 rounded-full flex items-center justify-center">0</span>
+                <div id="comparison-items" class="hidden sm:flex items-center gap-2">
+                </div>
+            </div>
+            <button id="compare-now-btn" class="btn btn-primary" disabled>
+                <i data-lucide="git-compare-arrows"></i>
+                <span class="hidden sm:inline">Karşılaştır</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="detail-modal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden items-center justify-center p-4">
+        <div id="modal-content" class="bg-slate-900 w-full max-w-5xl max-h-[90vh] rounded-2xl shadow-2xl shadow-black/50 overflow-y-auto relative"></div>
+        <button id="close-modal" class="absolute top-4 right-4 text-white hover:text-orange-500 transition-colors z-50"><i data-lucide="x" class="w-10 h-10"></i></button>
+    </div>
+
+    <div id="video-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="video-modal-content relative w-full h-full max-w-6xl max-h-[90vh] bg-slate-900 rounded-lg p-6 shadow-2xl transform scale-95 transition-transform duration-300 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <button id="close-video-modal" class="absolute -top-4 -right-4 md:-top-5 md:-right-5 text-white hover:text-orange-500 z-10 transition-colors"><i data-lucide="x-circle" class="w-12 h-12"></i></button>
+            <div id="moto-details-panel" class="lg:col-span-1 bg-slate-800 rounded-lg p-4 flex flex-col overflow-y-auto custom-scrollbar">
+                <h3 class="text-2xl font-bold text-orange-400 mb-4 border-b border-slate-700 pb-2">Teknik Özellikler</h3>
+                <img id="modal-moto-image" src="" alt="Motosiklet Resmi" class="w-full h-48 object-cover rounded-md mb-4 shadow-md">
+                <h4 id="modal-moto-name" class="text-xl font-bold text-white mb-3"></h4>
+                <div id="modal-moto-specs" class="space-y-3 text-gray-300 flex-grow"></div>
+            </div>
+            <div class="lg:col-span-2 flex flex-col justify-center items-center relative">
+                <h3 id="video-modal-title" class="text-white text-2xl font-bold truncate mb-4 text-center w-full"></h3>
+                <div id="video-player-wrapper" class="w-full h-auto aspect-video border-2 border-orange-500 rounded-lg shadow-lg relative flex items-center justify-center bg-black">
+                    <div id="video-player-container" class="w-full h-full"></div>
+                    <div id="video-loader" class="absolute inset-0 flex items-center justify-center bg-black/70 z-20 hidden rounded-lg">
+                        <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-orange-500"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="scroll-to-top" class="btn btn-primary"><i data-lucide="arrow-up"></i></button>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="data.js" type="module"></script>
+    <script src="utils.js" type="module"></script>
+    <script src="common.js" type="module"></script>
+    <script src="script.js" type="module"></script>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+<script>
+  if (window.innerWidth < 768) {
+    new Swiper(".mySwiper", {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+    });
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+/* admin.css */
+.admin-tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 2px solid var(--border-color);
+}
+.tab-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    background-color: transparent;
+    color: var(--text-dark);
+    font-weight: 600;
+    border-radius: 0.5rem 0.5rem 0 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid transparent;
+    transform: translateY(2px);
+}
+.tab-btn:hover {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+}
+.tab-btn.active {
+    background-color: var(--bg-light);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.tab-panel {
+    display: none;
+}
+.tab-panel.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.admin-card {
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.admin-card .info-group h4 { color: var(--primary); font-size: 1.25rem; font-weight: bold; }
+.admin-card .info-group p { color: var(--text-light); font-size: 0.9rem; margin-top: 0.25rem; }
+.admin-card .info-group .status { font-weight: bold; }
+.admin-card .info-group .status.banned { color: #ef4444; }
+.admin-card .info-group .status.active { color: #22c55e; }
+
+.admin-card .actions-group { display: flex; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 0.5rem; }
+
+/* --- YENİ EKLENEN STİLLER --- */
+
+/* Sekme üzerindeki bildirim balonu */
+.notification-badge {
+    background-color: var(--primary);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-left: 8px;
+    display: inline-block;
+    line-height: 1.2;
+}
+
+/* Yönetici bildirim kartı */
+.admin-notification-card {
+    background-color: rgba(255, 72, 0, 0.1); /* Turuncu arka plan */
+    border-left: 4px solid var(--primary);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.admin-notification-card .icon {
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.admin-notification-card p {
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+/* Aktivite logu satırı */
+.log-entry {
+    background-color: var(--bg-light);
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+.log-entry .log-description {
+    color: var(--text-light);
+}
+
+.log-entry .log-timestamp {
+    color: var(--text-dark);
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+/* Farklı log türleri için ikon renkleri */
+.log-entry[data-type="user"] .log-icon { color: #3498db; } /* Mavi */
+.log-entry[data-type="content"] .log-icon { color: #2ecc71; } /* Yeşil */
+.log-entry[data-type="service"] .log-icon { color: #f1c40f; } /* Sarı */
+.log-entry[data-type="security"] .log-icon { color: #e74c3c; } /* Kırmızı */
+
+.log-description {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* admin.css dosyasının en sonuna ekleyin */
+
+/* --- DASHBOARD İSTATİSTİK KARTLARI --- */
+.stat-card {
+    border-left-width: 4px;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* admin.css dosyasının en sonuna ekleyin */
+
+/* --- DASHBOARD LİSTE STİLLERİ --- */
+.dashboard-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-list-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.dashboard-list-item .item-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0; /* Flexbox taşmasını önler */
+}
+
+.dashboard-list-item .item-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.dashboard-list-item .item-name {
+    color: var(--text-light);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dashboard-list-item .item-stat {
+    font-weight: bold;
+    color: var(--primary);
+    background-color: rgba(var(--primary-rgb), 0.1);
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}

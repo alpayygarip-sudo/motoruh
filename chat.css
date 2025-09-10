@@ -1,0 +1,272 @@
+/* chat.css */
+
+/* Ana Konteyner ve Panel Konumlandırma */
+#chat-container {
+    position: fixed;
+    bottom: 1rem;
+    right: 6rem;
+    z-index: 100; 
+    width: 340px;
+    height: 550px;
+}
+
+#chat-panel,
+#chat-launcher-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    transform-origin: bottom right;
+}
+
+/* Kapalı Durum */
+#chat-panel {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+    pointer-events: none;
+}
+#chat-launcher-btn {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Açık Durum */
+#chat-container.chat-open #chat-panel {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+#chat-container.chat-open #chat-launcher-btn {
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none;
+}
+
+/* Panel İçi Ana Stiller */
+#chat-list-view, #chat-window-view {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background-color: var(--bg-slate-900);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+
+/* Mesajlar Alanı ve Balonlar */
+.chat-messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.message-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 4px 0;
+}
+.message-wrapper:hover .message-actions {
+    opacity: 1;
+}
+
+.message-bubble {
+    padding: 0.5rem 1rem;
+    border-radius: 1.25rem;
+    max-width: 85%;
+    line-height: 1.6;
+    word-wrap: break-word;
+    transition: background-color 0.2s;
+}
+.message-bubble.sent {
+    background-color: var(--primary);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 0.25rem;
+}
+.message-bubble.received {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    align-self: flex-start;
+    border-bottom-left-radius: 0.25rem;
+}
+
+/* Mesaj Aksiyonları (Tepki ve Seçenekler Menüsü) */
+.message-actions {
+    display: flex;
+    gap: 0.5rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+    padding: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 5;
+}
+.message-wrapper.sent .message-actions { left: -2.5rem; }
+.message-wrapper.received .message-actions { right: -2.5rem; }
+
+.message-action-btn {
+    background: none;
+    border: none;
+    color: var(--text-dark);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+}
+.message-action-btn:hover {
+    color: white;
+    background-color: var(--bg-dark);
+}
+
+/* Tepki Emojileri */
+.reactions-container {
+    display: flex;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+    padding: 0 0.5rem;
+}
+.message-wrapper.sent .reactions-container { align-self: flex-end; }
+.message-wrapper.received .reactions-container { align-self: flex-start; }
+
+.reaction-badge {
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.reaction-badge.user-reacted {
+    background-color: rgba(var(--primary-rgb), 0.2);
+    border-color: var(--primary);
+}
+.reaction-badge:hover {
+    transform: scale(1.1);
+}
+
+/* Emoji Seçim Paneli */
+.emoji-picker {
+    position: absolute;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    padding: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+.emoji-picker button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    padding: 0.25rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+.emoji-picker button:hover {
+    transform: scale(1.2);
+    background-color: var(--bg-dark);
+}
+
+/* Seçenekler Menüsü */
+.options-menu {
+    position: absolute;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 0.25rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    z-index: 10;
+    width: 120px;
+}
+.options-menu button {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    padding: 0.5rem;
+    width: 100%;
+    text-align: left;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+}
+.options-menu button:hover {
+    background-color: var(--bg-dark);
+}
+.options-menu button.delete:hover {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* Düzenleme Modu */
+.message-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+.message-edit-form textarea {
+    width: 100%;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--primary);
+    color: var(--text-light);
+    resize: none;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+.message-edit-form div {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+
+/* Mesaj Yazma Alanı */
+.chat-input-area {
+    padding: 0.75rem;
+    border-top: 1px solid var(--border-color);
+}
+.chat-input-area form {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+.chat-input-area textarea {
+    flex-grow: 1;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    color: var(--text-light);
+    resize: none;
+    max-height: 100px;
+    overflow-y: auto;
+}
+.chat-input-area textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}

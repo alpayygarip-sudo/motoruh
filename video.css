@@ -1,0 +1,444 @@
+/* --- SAYFA KAYDIRMA KİLİDİ --- */
+/* Modal açıldığında arkaplanın kaymasını engellemek için body'e eklenen class */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* --- VİDEO MODALI ANA YAPISI VE ANİMASYONLARI --- */
+#video-modal {
+    transition: opacity 0.3s ease-in-out;
+}
+
+.video-modal-content {
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    border: 1px solid rgba(255, 72, 0, 0.3); /* Hafif turuncu çerçeve */
+    box-shadow: 0 0 1.5rem rgba(0, 0, 0, 0.6); /* Daha belirgin gölge */
+}
+
+/* --- KAPAT BUTONU STİLİ --- */
+#close-video-modal {
+    filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.8)); /* Butonun daha belirgin olması için gölge */
+    transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+#close-video-modal:hover {
+    transform: scale(1.1) rotate(90deg); /* Hover'da hafif büyüyüp dönme */
+}
+
+/* --- SOL DETAY PANELİ STİLLERİ (#moto-details-panel) --- */
+#moto-details-panel {
+    border: 1px solid rgba(255, 72, 0, 0.1);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+#modal-moto-image {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#modal-moto-name {
+    color: #FF4800; /* var(--primary) */
+    text-shadow: 0 0 5px rgba(255, 72, 0, 0.3);
+}
+
+#modal-moto-specs > div {
+    border-color: rgba(255, 255, 255, 0.1); /* Çizgi rengi */
+}
+#modal-moto-specs > div:last-child {
+    border-bottom: none; /* Son öğede çizgi olmasın */
+}
+
+/* --- SAĞ VİDEO OYNATICI ALANI STİLLERİ --- */
+#video-modal-title {
+    color: #FF4800; /* var(--primary) */
+    text-shadow: 0 0 8px rgba(255, 72, 0, 0.4);
+    position: relative;
+    padding-bottom: 5px; /* Alt çizgi için boşluk */
+}
+
+#video-modal-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%; /* Başlığın %60'ı kadar */
+    height: 2px;
+    background: linear-gradient(to right, transparent, #FF4800, transparent);
+    border-radius: 1px;
+}
+
+/* Video Oynatıcı Wrapper (Çerçeve ve Gölge İçin) */
+#video-player-wrapper {
+    box-shadow: 0 0 2rem rgba(255, 72, 0, 0.5); /* Daha belirgin ve fütüristik ışıltı */
+}
+
+#video-player-container {
+    background-color: #000; /* Video yüklenmeden önce siyah arka plan */
+    border-radius: 0.5rem; /* Çerçeveden biraz daha küçük */
+    overflow: hidden; /* Video kenarları yuvarlak olsun */
+}
+
+#video-player-container video {
+    border-radius: 0.5rem;
+}
+
+/* Loader Stili */
+#video-loader .animate-spin {
+    border-top-color: #FF4800;
+    border-bottom-color: #FF4800;
+    border-left-color: transparent;
+    border-right-color: transparent;
+}
+
+/* --- YAPIŞKAN FİLTRE PANELİ İÇİN KAYDIRMA ÇÖZÜMÜ --- */
+.filter-panel-inner {
+    /* Ekran yüksekliğinden (100vh) header payını (top-24 = 6rem) ve 
+      panelin alt/üst boşluk payını (yaklaşık 3rem) çıkararak
+      içeriğin alabileceği maksimum yüksekliği belirliyoruz.
+    */
+    max-height: calc(100vh - 9rem);
+    
+    /* İçerik bu yüksekliği aşarsa, dikey scrollbar (kaydırma çubuğu) göster */
+    overflow-y: auto;
+    
+    /* Scrollbar'ın içeriğe yapışmaması için sağa küçük bir boşluk */
+    padding-right: 8px;
+    margin-right: -8px; /* Boşluğu dengelemek için negatif margin */
+}
+
+/* --- Kaydırma Çubuğu (Scrollbar) Stilleri --- */
+.filter-panel-inner::-webkit-scrollbar {
+    width: 8px;
+}
+.filter-panel-inner::-webkit-scrollbar-track {
+    background: transparent;
+}
+.filter-panel-inner::-webkit-scrollbar-thumb {
+    background: #FF4800; /* primary */
+    border-radius: 10px;
+}
+.filter-panel-inner::-webkit-scrollbar-thumb:hover {
+    background: #e04200;
+}
+/* Firefox için */
+.filter-panel-inner {
+    scrollbar-width: thin;
+    scrollbar-color: #FF4800 transparent;
+}
+
+/* --- BİLDİRİM STİLLERİ --- */
+.notification {
+    min-width: 320px;
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border-left: 5px solid;
+    animation: slideInFromRight 0.5s ease-out forwards;
+    opacity: 0;
+    margin-bottom: 1rem;
+}
+
+.notification.notification-success {
+    background-color: #273932;
+    border-color: #22c55e;
+}
+
+.notification.notification-error {
+    background-color: #3f272c;
+    border-color: #ef4444;
+}
+
+.notification.notification-info {
+    background-color: #1e3a5a;
+    border-color: #3b82f6;
+}
+
+.notification.fade-out {
+    animation: slideOutToRight 0.5s ease-in forwards;
+}
+
+@keyframes slideInFromRight {
+    from { opacity: 0; transform: translateX(100%); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutToRight {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(100%); }
+}
+
+/* --- YENİ EKLENDİ: Başlangıç Video Türü Seçim Kartları --- */
+.type-selection-card {
+    background-color: #1e293b; /* bg-slate-800 */
+    padding: 3rem 1.5rem;
+    border-radius: 0.75rem; /* rounded-lg */
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid #334155; /* border-slate-700 */
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.type-selection-card:hover {
+    transform: translateY(-8px);
+    border-color: #FF4800; /* var(--primary) */
+    box-shadow: 0 10px 25px rgba(255, 72, 0, 0.2);
+}
+
+.type-selection-card h3 {
+    color: white;
+    transition: color 0.3s ease;
+}
+
+.type-selection-card:hover h3 {
+    color: #FF4800; /* var(--primary) */
+}
+
+/* --- YENİ EKLENDİ: Modal İçi "Diğer Videolar" Listesi --- */
+.related-video-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem; /* rounded-md */
+    text-decoration: none;
+    color: #cbd5e1; /* text-slate-300 */
+    transition: background-color 0.2s ease, color 0.2s ease;
+    font-weight: 600;
+}
+
+.related-video-item:hover {
+    background-color: rgba(255, 72, 0, 0.15);
+    color: white;
+}
+
+.related-video-item span {
+    flex-grow: 1;
+}
+/* ==========================================================================
+   --- GÜNCELLENDİ: Artistik Video Türü Seçim Kartları ---
+   ========================================================================== */
+
+/* Ana Kart Kapsayıcısı */
+.type-selection-card {
+    position: relative;
+    height: 300px;
+    border-radius: 1rem;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.type-selection-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 30px rgba(var(--primary-rgb), 0.3);
+}
+
+/* Arka Plan Görseli */
+.type-selection-card-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.type-selection-card:hover .type-selection-card-bg {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+/* Yazının okunabilirliği için gölge katmanı (Overlay) */
+.type-selection-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 40%, transparent 100%);
+    /* YENİ: Efektin yumuşak olması için geçiş eklendi */
+    transition: opacity 0.4s ease;
+}
+
+/* YENİ: Kartın üzerine gelindiğinde karartma efektini kaldır */
+.type-selection-card:hover .type-selection-card-overlay {
+    opacity: 0;
+}
+
+/* Kart Başlığı */
+.type-selection-card-title {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    font-family: 'Russo One', sans-serif;
+    /* GÜNCELLENDİ: Yazı boyutu küçültüldü */
+    font-size: 2rem;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+.type-selection-card:hover .type-selection-card-title {
+    color: var(--primary);
+}
+/* ==========================================================================
+   --- YENİ EKLENDİ: Modern & Profesyonel Checkbox Stilleri ---
+   ========================================================================== */
+
+/* Label'ın tamamını kapsayıcı yapıyoruz */
+.modern-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem; /* 12px */
+    cursor: pointer;
+    padding: 0.25rem 0;
+    user-select: none; /* Metnin seçilmesini engelle */
+}
+
+/* 1. Varsayılan (çirkin) checkbox'ı gizle */
+.filter-checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* 2. Kendi özel checkbox kutumuzu oluştur */
+.custom-checkbox {
+    flex-shrink: 0; /* Daralmasını engelle */
+    width: 22px;
+    height: 22px;
+    background-color: transparent;
+    border: 2px solid #4A5568; /* var(--border-color) */
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease-in-out;
+}
+
+/* 3. "Onay işareti" (check mark) oluştur ve başlangıçta gizle */
+.custom-checkbox::after {
+    content: '';
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg) scale(0); /* Başlangıçta görünmez ve küçük */
+    opacity: 0;
+    transition: all 0.2s ease-in-out;
+}
+
+/* 4. Fare üzerine gelince kutunun kenarlığını renklendir */
+.modern-checkbox-label:hover .custom-checkbox {
+    border-color: var(--primary);
+}
+
+/* 5. Orijinal checkbox seçildiğinde, özel kutumuzun stilini değiştir */
+.filter-checkbox:checked + .custom-checkbox {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    transform: scale(1.05); /* Hafif büyüme efekti */
+}
+
+/* 6. Orijinal checkbox seçildiğinde, onay işaretini görünür yap */
+.filter-checkbox:checked + .custom-checkbox::after {
+    transform: rotate(45deg) scale(1);
+    opacity: 1;
+}
+
+/* 7. Klavye ile erişim için odak (focus) stili (erişilebilirlik için önemli) */
+.filter-checkbox:focus-visible + .custom-checkbox {
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.3);
+}
+/* ... (Mevcut video.css kodlarınızın başına veya sonuna ekleyebilirsiniz) ... */
+
+/* ==================================================================
+   YENİ EKLENDİ: RESPONSIVE İYİLEŞTİRMELER
+   ================================================================== */
+
+/* Mobil Filtre Paneli (Off-canvas) */
+.mobile-filter-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px; /* Panelin genişliği */
+    height: 100%;
+    background-color: var(--bg-dark);
+    z-index: 50;
+    transform: translateX(-100%); /* Başlangıçta ekranın solunda gizli */
+    transition: transform 0.4s ease-in-out;
+    padding: 1.5rem;
+    border-right: 1px solid var(--border-color);
+}
+.mobile-filter-panel.open {
+    transform: translateX(0); /* Açık olduğunda görünür */
+}
+.mobile-filter-panel__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.mobile-filter-panel__header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+}
+
+/* Mobil Filtre Overlay */
+.filter-overlay.visible {
+    display: block;
+}
+
+/* Masaüstü Filtre Paneli (Sidebar) */
+#desktop-filter-panel {
+    position: sticky;
+    top: 6rem; /* Header yüksekliği + boşluk */
+    align-self: start; /* Kendi yüksekliği kadar yer kaplamasını sağlar */
+    height: calc(100vh - 7rem);
+    background-color: rgba(22, 27, 34, 0.5); /* --bg-light/50 */
+    padding: 1.5rem;
+    border-radius: 1rem;
+}
+
+/* İçeriklerin taşmasını önlemek için scrollbar ekleme */
+.filter-panel-inner {
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 8px;
+    margin-right: -8px;
+}
+.filter-panel-inner::-webkit-scrollbar { width: 8px; }
+.filter-panel-inner::-webkit-scrollbar-track { background: transparent; }
+.filter-panel-inner::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+/* Başlangıç Seçim Kartları için Responsive Ayarlar */
+.type-selection-card {
+    height: 200px;
+}
+@media (min-width: 768px) {
+    .type-selection-card {
+        height: 250px;
+    }
+}
+@media (min-width: 1024px) {
+    .type-selection-card {
+        height: 300px;
+    }
+}
+.type-selection-card-title {
+    font-size: 1.5rem;
+}
+@media (min-width: 768px) {
+    .type-selection-card-title {
+        font-size: 2rem;
+    }
+}

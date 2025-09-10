@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Servis Bulucu - MotoRuh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body class="antialiased">
+    <div id="notification-container"></div>
+   <div id="header-placeholder"></div>
+
+    <main class="container mx-auto px-4 py-12 mb-24">
+        <section id="service-finder" class="bg-black/40 rounded-2xl p-8">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-8">
+                <h2 class="text-3xl font-bold border-l-4 border-orange-500 pl-4">Servis & Tamirci Bulucu</h2>
+                <button id="show-suggestion-modal-btn" class="btn btn-secondary mt-4 sm:mt-0">
+                    <i data-lucide="plus-circle"></i>
+                    <span>Servis Öner</span>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
+                <div class="lg:col-span-1">
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Marka Seçiniz</label>
+                    <div id="brand-select-container" class="relative">
+                        <button id="brand-select-button" type="button" class="w-full p-3 h-[46px] flex items-center justify-between bg-slate-700 border border-slate-600 rounded-md text-white focus:ring-orange-500 focus:border-orange-500">
+                            <span id="brand-select-text">-- Marka Seçiniz --</span>
+                            <i data-lucide="chevron-down" class="icon w-5 h-5"></i>
+                        </button>
+                        <div id="brand-logo-dropdown" class="absolute hidden top-full mt-2 left-0 w-full z-20 bg-slate-800 border border-slate-600 rounded-md shadow-lg">
+                            <div id="brand-logo-grid" class="grid grid-cols-2 gap-4 p-4 max-h-64 overflow-y-auto">
+                                </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <label for="city-select" class="block text-sm font-medium text-gray-300 mb-1">İl Seçiniz</label>
+                    <select id="city-select" class="w-full p-3 rounded-md bg-slate-700 border border-slate-600 text-white focus:ring-orange-500 focus:border-orange-500 h-[46px]" disabled>
+                        <option value="">-- İl --</option>
+                    </select>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <label for="district-select" class="block text-sm font-medium text-gray-300 mb-1">İlçe Seçiniz</label>
+                    <select id="district-select" class="w-full p-3 rounded-md bg-slate-700 border border-slate-600 text-white focus:ring-orange-500 focus:border-orange-500 h-[46px]" disabled>
+                        <option value="">-- İlçe --</option>
+                    </select>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <button id="search-service-btn" class="btn btn-primary w-full h-[46px] text-base">
+                        <i data-lucide="search"></i>
+                        <span>Servis Ara</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="service-results" class="mt-12">
+                 <p class="text-center text-gray-400">Lütfen arama yapmak için yukarıdan seçim yapınız.</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="suggestion-modal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden items-center justify-center p-4">
+        <div class="modal-enter bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl shadow-black/50 max-h-[90vh] overflow-y-auto relative">
+            <form id="suggestion-form" class="p-8 space-y-4">
+                <h3 class="text-2xl font-bold text-orange-500 mb-4">Yeni Servis/Tamirci Öner</h3>
+                <div>
+                    <label for="suggest-name" class="block text-sm font-medium text-gray-300 mb-1">Servis Adı</label>
+                    <input type="text" id="suggest-name" class="auth-input w-full bg-slate-800 border border-slate-700 rounded-md p-2" required>
+                </div>
+                <div>
+                    <label for="suggest-phone" class="block text-sm font-medium text-gray-300 mb-1">Telefon Numarası</label>
+                    <input type="tel" id="suggest-phone" class="auth-input w-full bg-slate-800 border border-slate-700 rounded-md p-2" required>
+                </div>
+                <div>
+                    <label for="suggest-address" class="block text-sm font-medium text-gray-300 mb-1">Açık Adres</label>
+                    <textarea id="suggest-address" rows="3" class="auth-input w-full bg-slate-800 border border-slate-700 rounded-md p-2" required></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="suggest-city" class="block text-sm font-medium text-gray-300 mb-1">İl</label>
+                        <select id="suggest-city" class="auth-input w-full bg-slate-800 border border-slate-700 rounded-md p-2" required></select>
+                    </div>
+                    <div>
+                        <label for="suggest-district" class="block text-sm font-medium text-gray-300 mb-1">İlçe</label>
+                        <input type="text" id="suggest-district" class="auth-input w-full bg-slate-800 border border-slate-700 rounded-md p-2" required>
+                    </div>
+                </div>
+                 <div>
+                    <label for="suggest-type" class="block text-sm font-medium text-gray-300 mb-1">Servis Tipi</label>
+                    <select id="suggest-type" class="auth-input w-full bg-slate-800 border border-slate-700 rounded-md p-2" required>
+                        <option value="Özel Servis (4+ Yıldız)">Özel Servis / Tamirci</option>
+                        <option value="Yetkili Servis">Yetkili Servis</option>
+                    </select>
+                </div>
+                <div class="pt-4 flex justify-end gap-4">
+                    <button type="button" id="close-suggestion-modal-btn" class="btn btn-secondary">İptal</button>
+                    <button type="submit" class="btn btn-primary">Öneriyi Gönder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <button id="scroll-to-top" class="btn btn-primary"> <i data-lucide="arrow-up"></i> </button>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="utils.js" type="module"></script>
+    <script src="common.js" type="module"></script>
+    <script src="service-locator.js" type="module"></script> 
+</body>
+</html>

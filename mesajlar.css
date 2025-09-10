@@ -1,0 +1,122 @@
+/* Sohbet Listesi Öğesi */
+.conversation-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.conversation-item:hover {
+    background-color: var(--bg-light);
+}
+
+.conversation-item.active {
+    background-color: rgba(var(--primary-rgb), 0.1);
+    border-right: 4px solid var(--primary);
+}
+
+.conversation-details {
+    overflow: hidden;
+}
+
+.conversation-partner {
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.last-message {
+    color: var(--text-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.9rem;
+}
+
+/* Mesaj Balonları */
+#message-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-bubble {
+    max-width: 70%;
+    padding: 0.75rem 1rem;
+    border-radius: 1.25rem;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.chat-bubble.sent {
+    background-image: linear-gradient(to bottom right, var(--primary), #c13a00);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 0.25rem;
+}
+
+.chat-bubble.received {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    align-self: flex-start;
+    border-bottom-left-radius: 0.25rem;
+}
+
+/* Mobil Cihazlar için Tepkisel (Responsive) Tasarım */
+@media (max-width: 767px) {
+    #conversation-list-panel.chat-active {
+        transform: translateX(-100%);
+    }
+    
+    #chat-window-panel {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        z-index: 10;
+        background-color: #1a1a1a;
+    }
+
+    #chat-window-panel.chat-active {
+        transform: translateX(0);
+    }
+}
+
+/* mesajlar.css dosyasının en sonuna ekleyin */
+
+/* mesajlar.css dosyasındaki .user-search-item stillerini
+   aşağıdaki blokla tamamen değiştirin. */
+
+/* YENİ MESAJ ARAMA SONUÇLARI STİLLERİ (Güncellendi) */
+.user-search-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem; /* İç boşluğu biraz artırdık */
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    /* İsteğiniz üzerine eklenen stiller */
+    background-color: var(--bg-dark); /* Koyu bir arka plan */
+    color: var(--text-light);      /* Beyaz/açık gri yazı */
+    border: 1px solid var(--border-color); /* Hafif bir kenarlık */
+    margin-bottom: 0.25rem; /* Öğeler arasına boşluk */
+}
+
+.user-search-item:hover {
+    background-color: var(--bg-light); /* Üzerine gelince biraz daha açık bir tona geçsin */
+    border-color: var(--primary); /* Kenarlık rengi turuncu olsun */
+}
+/* YUKARIDAKİ KURALI BU HALE GETİRİN */
+.auth-input {
+    width: 100%;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+}

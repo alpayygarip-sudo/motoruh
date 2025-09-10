@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İnteraktif Bakım Asistanı - MotoRuh</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&family=Russo+One&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hesaplayici.css"> 
+</head>
+<body class="antialiased">
+    <div id="header-placeholder"></div>
+
+    <main class="container mx-auto px-4 py-12 md:py-16">
+        
+        <div class="text-center mb-10">
+            <i data-lucide="wrench" class="w-12 h-12 mx-auto text-orange-500 mb-4"></i>
+            <h1 class="text-3xl md:text-4xl font-bold text-white">İnteraktif Bakım Asistanı</h1>
+            <p class="text-md text-slate-400 mt-3 max-w-2xl mx-auto">Motosikletinizin bakım geçmişini takip edin ve yaklaşan bakımlarınızı planlayın.</p>
+        </div>
+
+        <div class="calculator-box mb-8">
+            <div class="box-header">
+                <i data-lucide="bike"></i>
+                <h2 class="box-title">Motosiklet Seçimi</h2>
+            </div>
+            <p class="box-subtitle">Motosikletinizi seçin ve mevcut kilometresini girerek bakım geçmişini görüntüleyin.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                <div>
+                    <label for="brand-select" class="input-label">Marka</label>
+                    <select id="brand-select" class="modal-select"></select>
+                </div>
+                <div>
+                    <label for="model-select" class="input-label">Model</label>
+                    <select id="model-select" class="modal-select" disabled></select>
+                </div>
+                <div>
+                    <label for="km-input" class="input-label">Mevcut Kilometre</label>
+                    <input type="number" id="km-input" class="modal-input" placeholder="örn: 18500" disabled>
+                </div>
+            </div>
+        </div>
+
+        <div id="results-wrapper" class="hidden space-y-8">
+            <div id="summary-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            
+            <div id="chain-lube-info" class="hidden"></div>
+            
+            <div id="detailed-analysis-container"></div>
+        </div>
+
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="data.js" type="module"></script>
+    <script src="common.js" type="module"></script>
+    <script src="hesaplayici.js" type="module"></script>
+</body>
+</html>

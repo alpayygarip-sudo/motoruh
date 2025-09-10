@@ -1,0 +1,95 @@
+/* Tech Details Sayfası - Keşif Yolculuğu Stilleri */
+
+#journey-svg-path path {
+    stroke: #4A5568; 
+    transition: stroke 0.8s ease-in-out;
+}
+
+#journey-svg-path path.path-active {
+    stroke: var(--primary);
+}
+
+.journey-step {
+    scroll-margin-top: 8rem; 
+}
+
+#journey-path-container {
+    position: relative; 
+    min-height: 100vh; 
+}
+
+.journey-line {
+    position: absolute;
+    left: 28px;
+    top: 60px;
+    width: 4px;
+    background-color: var(--border-color);
+    transition: height 0.5s ease;
+    z-index: 1;
+}
+
+.journey-node {
+    display: flex;
+    align-items: center;
+    position: absolute; 
+    left: 0;
+    width: 100%;
+    padding-left: 3.5rem;
+    box-sizing: border-box;
+}
+
+.journey-node-icon {
+    position: absolute;
+    left: 0;
+    top: 0; 
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--bg-light);
+    border: 4px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s ease;
+    z-index: 10;
+}
+
+.journey-node-icon span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    transition: color 0.5s ease;
+}
+
+.journey-node.active .journey-node-icon {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.6);
+}
+
+.journey-node.active .journey-node-icon span {
+    color: white;
+}
+
+.journey-node.completed .journey-node-icon {
+    border-color: var(--primary);
+    background-color: var(--bg-light);
+}
+
+.journey-node.completed .journey-node-icon span {
+    color: var(--primary);
+}
+
+.journey-node-title {
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: color 0.5s ease;
+    padding-top: 1.25rem; 
+}
+
+.journey-node.active .journey-node-title {
+    color: var(--text-light);
+}

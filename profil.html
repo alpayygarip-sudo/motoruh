@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanıcı Profili</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&family=Russo+One&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="profil.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body class="antialiased">
+    <div id="header-placeholder"></div>
+
+    <main class="profile-page-container">
+        
+        <div class="container mx-auto px-4 pt-6">
+             <button id="profile-back-btn" class="btn btn-secondary btn-sm">
+                <i data-lucide="arrow-left"></i>
+                <span>Geri Dön</span>
+            </button>
+        </div>
+
+        <header id="profile-header" class="profile-header">
+            </header>
+
+        <div class="container mx-auto px-4">
+            <div class="profile-nav-container">
+                <nav id="profile-tabs" class="profile-tabs">
+                    </nav>
+            </div>
+
+            <div class="profile-content py-8">
+                <div id="tab-panels">
+                    </div>
+            </div>
+        </div>
+
+    </main>
+
+    <button id="scroll-to-top" class="btn btn-primary"> <i data-lucide="arrow-up"></i> </button>
+    
+    <div id="add-moto-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="flex-shrink-0 p-6 border-b border-slate-700 flex justify-between items-center">
+                <h3 id="moto-modal-title" class="text-2xl font-bold text-orange-500 modal-title">Garajına Motosiklet Ekle</h3>
+                <button type="button" id="close-moto-modal-btn" class="text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="flex-grow overflow-y-auto p-8">
+                <form id="add-moto-form" class="space-y-4">
+    <div>
+        <label for="moto-make" class="block text-sm font-medium text-gray-300 mb-1">Marka</label>
+        <select id="moto-make" class="modal-select" required>
+            <option value="">Marka Seçin...</option>
+        </select>
+    </div>
+    <div>
+        <label for="moto-model" class="block text-sm font-medium text-gray-300 mb-1">Model</label>
+        <select id="moto-model" class="modal-select" required disabled>
+            <option value="">Önce Marka Seçin...</option>
+        </select>
+    </div>
+    <div>
+        <label for="moto-year" class="block text-sm font-medium text-gray-300 mb-1">Yıl</label>
+        <select id="moto-year" class="modal-select" required disabled>
+            <option value="">Önce Model Seçin...</option>
+        </select>
+    </div>
+    <div>
+        <label for="moto-mods" class="block text-sm font-medium text-gray-300 mb-1">Modifikasyonlar (Virgülle ayırın)</label>
+        <input type="text" id="moto-mods" class="modal-input" placeholder="Örn: Akrapovic Egzoz, Kısa Manet">
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-300 mb-1">Fotoğraflar (İlk seçilen kapak fotoğrafı olacaktır)</label>
+        <button type="button" id="add-moto-images-btn" class="btn btn-secondary w-full">
+            <i data-lucide="image-plus"></i>
+            <span>Görsel Seç</span>
+        </button>
+        <input type="file" id="moto-image-input" class="hidden" accept="image/*" multiple>
+        <div id="image-preview-grid" class="image-preview-grid mt-4">
+            </div>
+    </div>
+</form>
+            </div>
+            <div class="flex-shrink-0 p-6 border-t border-slate-700 flex justify-end gap-4">
+                <button type="button" id="cancel-moto-btn" class="btn btn-secondary">İptal</button>
+                <button type="submit" id="moto-modal-submit-btn" form="add-moto-form" class="btn btn-primary submit-moto-btn">Garaja Ekle</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-profile-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="flex-shrink-0 p-6 border-b border-slate-700 flex justify-between items-center">
+                <h3 class="text-2xl font-bold text-orange-500">Profili Düzenle</h3>
+                <button type="button" id="close-edit-modal-btn" class="text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="flex-grow overflow-y-auto p-8">
+                <form id="edit-profile-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Profil Fotoğrafı</label>
+                            <div class="flex items-center gap-4">
+                                <img id="pp-preview" src="https://placehold.co/100x100/2d2d2d/F5F6FA?text=?" alt="Profil fotoğrafı önizleme" class="w-24 h-24 rounded-full object-cover border-2 border-slate-600">
+                                <div class="flex-grow space-y-2">
+                                    <input type="file" id="edit-pp-input" class="hidden" accept="image/*">
+                                    <button type="button" onclick="document.getElementById('edit-pp-input').click()" class="btn btn-secondary w-full"><i data-lucide="upload" class="w-4 h-4"></i><span>Görsel Değiştir</span></button>
+                                    <button type="button" id="remove-pp-btn" class="btn btn-secondary w-full bg-red-800/50 border-red-500/50 hover:bg-red-800/80"><i data-lucide="trash-2" class="w-4 h-4"></i><span>Görseli Kaldır</span></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Kapak Fotoğrafı</label>
+                            <div class="flex flex-col gap-2">
+                                <img id="cp-preview" src="https://placehold.co/400x150/2d2d2d/F5F6FA?text=?" alt="Kapak fotoğrafı önizleme" class="w-full h-24 rounded-lg object-cover border-2 border-slate-600">
+                                <div class="flex gap-2">
+                                    <input type="file" id="edit-cp-input" class="hidden" accept="image/*">
+                                     <button type="button" onclick="document.getElementById('edit-cp-input').click()" class="btn btn-secondary w-full"><i data-lucide="upload" class="w-4 h-4"></i><span>Görsel Değiştir</span></button>
+                                    <button type="button" id="remove-cp-btn" class="btn btn-secondary w-full bg-red-800/50 border-red-500/50 hover:bg-red-800/80"><i data-lucide="trash-2" class="w-4 h-4"></i><span>Görseli Kaldır</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Profil Çerçevesi</label>
+                        <div id="frame-selection-container" class="frame-selection-grid"></div>
+                    </div>
+                    <div>
+                        <label for="edit-about" class="block text-sm font-medium text-gray-300 mb-1">Hakkında</label>
+                        <textarea id="edit-about" rows="4" class="modern-textarea" placeholder="Kendinden bahset..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="flex-shrink-0 p-6 border-t border-slate-700 flex justify-end gap-4">
+                <button type="button" id="cancel-edit-btn" class="btn btn-secondary">İptal</button>
+                <button type="submit" form="edit-profile-form" class="btn btn-primary">Değişiklikleri Kaydet</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="moto-detail-modal-container" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden items-center justify-center p-4">
+        <div class="moto-detail-modal-content modal-enter">
+            <header class="moto-detail-modal-header">
+                <h3 id="moto-detail-title" class="text-2xl font-bold text-orange-500"></h3>
+                <button id="moto-detail-close-btn" class="text-gray-400 hover:text-orange-500 transition-colors">
+                    <i data-lucide="x" class="w-8 h-8"></i>
+                </button>
+            </header>
+            <div id="moto-detail-modal-body" class="moto-detail-modal-body">
+                </div>
+        </div>
+    </div>
+    
+    <div id="confirmation-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl p-8 modal-enter">
+            <h3 id="confirmation-title" class="text-2xl font-bold text-orange-500 mb-4"></h3>
+            <p id="confirmation-message" class="text-gray-300 mb-6"></p>
+            <div class="flex justify-end gap-4">
+                <button id="cancel-confirmation-btn" class="btn btn-secondary">İptal</button>
+                <button id="confirm-action-btn" class="btn btn-primary bg-red-600 hover:bg-red-700">Onayla</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="chat-container"></div>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="common.js" type="module"></script>
+    <script src="profil-script.js" type="module"></script>
+</body>
+</html>

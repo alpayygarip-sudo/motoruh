@@ -1,0 +1,162 @@
+/* Geri Dön Butonu */
+.back-button-compare {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    border-radius: 9999px;
+    border: 1px solid var(--border-color);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.back-button-compare:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Motosiklet Kartları */
+.compare-card {
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    text-align: center;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+.compare-card__image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+.compare-card__content {
+    padding: 1rem;
+}
+.compare-card__brand {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+}
+.compare-card__name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-light);
+    line-height: 1.2;
+}
+.compare-card__remove-btn {
+    font-size: 0.8rem;
+    color: var(--text-dark);
+    margin-top: 0.5rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+.compare-card__remove-btn:hover {
+    color: #ef4444; /* red-500 */
+}
+
+/* Karşılaştırma Tablosu */
+.table-wrapper {
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+#comparison-table-container table {
+    border-collapse: collapse;
+}
+#comparison-table-container th, 
+#comparison-table-container td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+#comparison-table-container thead th {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    color: var(--text-light);
+    background-color: rgba(0,0,0,0.2);
+}
+#comparison-table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+#comparison-table-container tbody td:first-child {
+    font-weight: 600;
+    color: var(--text-light);
+}
+#comparison-table-container tbody td {
+    font-size: 1.1rem;
+    text-align: center;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+/* En iyi değeri vurgulama */
+#comparison-table-container .winner {
+    font-weight: 700;
+    color: #22c55e; /* green-500 */
+    font-size: 1.2rem;
+    position: relative;
+}
+#comparison-table-container .winner::after {
+    content: '★';
+    color: #facc15; /* yellow-400 */
+    margin-left: 0.5rem;
+    font-size: 0.8rem;
+}
+
+/* Motosiklet Ekle Kartı Stili */
+.add-moto-card {
+    border: 2px dashed var(--border-color);
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+.add-moto-card:hover {
+    border-color: var(--primary);
+    background-color: rgba(var(--primary-rgb), 0.05);
+    color: var(--primary);
+}
+.add-moto-card p {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-top: 1rem;
+}
+
+/* Modal Pencere Stilleri */
+.modal-content {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+#add-moto-modal.visible .modal-content {
+    opacity: 1;
+    transform: scale(1);
+}
+.input-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+/* Animasyon */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

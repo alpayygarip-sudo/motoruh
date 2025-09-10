@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Uygun Motosikleti Bul - MotoRuh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="animations.css">
+<link rel="stylesheet" href="find-my-moto.css">
+
+</head>
+<body class="antialiased">
+    <div id="notification-container"></div>
+    <div id="header-placeholder"></div>
+
+    <main class="container mx-auto px-4 py-8 mb-24">
+        <div class="flex justify-between items-center mb-8">
+            <h2 id="page-title" class="text-3xl font-bold border-l-4 border-orange-500 pl-4">Size En Uygun Motosikleti Bulun!</h2>
+        </div>
+        <div id="find-my-moto-app" class="bg-black/40 rounded-2xl p-8 relative">
+            <div id="progress-bar-container" class="mb-8"></div>
+            <div id="live-results-count-container" class="live-results-counter"></div>
+            <section id="quiz-section">
+                <div id="questions-wrapper"></div>
+            </section>
+            <section id="results-section" class="hidden">
+                <div id="results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+                <div class="text-center mt-8">
+                    <button id="start-over-btn" class="btn btn-secondary">Baştan Başla</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="detail-modal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden items-center justify-center p-4">
+        <div id="modal-content" class="bg-slate-900 w-full max-w-5xl max-h-[90vh] rounded-2xl shadow-2xl shadow-black/50 overflow-y-auto relative flex flex-col"></div>
+        <button id="close-modal" class="absolute top-4 right-4 text-white hover:text-orange-500 transition-colors z-50"><i data-lucide="x" class="w-10 h-10"></i></button>
+    </div>
+
+    <div id="video-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="video-modal-content relative w-full h-full max-w-6xl max-h-[90vh] bg-slate-900 rounded-lg p-6 shadow-2xl transform scale-95 transition-transform duration-300 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <button id="close-video-modal" class="absolute -top-4 -right-4 md:-top-5 md:-right-5 text-white hover:text-orange-500 z-10 transition-colors"><i data-lucide="x-circle" class="w-12 h-12"></i></button>
+            <div id="moto-details-panel" class="lg:col-span-1 bg-slate-800 rounded-lg p-4 flex flex-col overflow-y-auto custom-scrollbar">
+                <h3 class="text-2xl font-bold text-orange-400 mb-4 border-b border-slate-700 pb-2">Teknik Özellikler</h3>
+                <img id="modal-moto-image" src="" alt="Motosiklet Resmi" class="w-full h-48 object-cover rounded-md mb-4 shadow-md">
+                <h4 id="modal-moto-name" class="text-xl font-bold text-white mb-3"></h4>
+                <div id="modal-moto-specs" class="space-y-3 text-gray-300 flex-grow"></div>
+            </div>
+            <div class="lg:col-span-2 flex flex-col justify-center items-center relative">
+                <h3 id="video-modal-title" class="text-white text-2xl font-bold truncate mb-4 text-center w-full"></h3>
+                <div id="video-player-wrapper" class="w-full h-auto aspect-video border-2 border-orange-500 rounded-lg shadow-lg relative flex items-center justify-center bg-black">
+                    <div id="video-player-container" class="w-full h-full"></div>
+                    <div id="video-loader" class="absolute inset-0 flex items-center justify-center bg-black/70 z-20 hidden rounded-lg">
+                        <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-orange-500"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="scroll-to-top" class="btn btn-primary"><i data-lucide="arrow-up"></i></button>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="data.js" type="module"></script>
+    <script src="utils.js" type="module"></script>
+    <script src="common.js" type="module"></script>
+    <script src="find-my-moto-script.js" type="module"></script>
+</body>
+</html>

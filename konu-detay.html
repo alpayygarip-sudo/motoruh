@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konu Detayı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="forum.css">
+    <link rel="stylesheet" href="konu-detay.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body class="antialiased">
+    <div id="header-placeholder"></div>
+
+    <main class="container mx-auto px-4 py-8">
+        
+        <div class="flex items-center justify-between mb-6">
+            <button id="back-button" class="btn btn-secondary btn-sm flex items-center gap-2">
+                <i data-lucide="arrow-left"></i> Geri
+            </button>
+            <div id="breadcrumb-container" class="text-sm text-gray-400">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-8">
+            <div class="col-span-12 lg:col-span-9">
+                <div id="thread-op-container">
+                </div>
+
+                <section id="comments-section" class="mt-8">
+                    <h2 class="text-2xl font-bold mb-6 border-b border-slate-700 pb-3">
+                        <span id="comment-count">0</span> Yorum
+                    </h2>
+
+                    <div id="new-comment-container" class="mb-8">
+                    </div>
+
+                    <div id="comments-list" class="space-y-6">
+                    </div>
+                </section>
+            </div>
+
+            <aside class="col-span-12 lg:col-span-3">
+                <div class="sticky top-24">
+                    <div class="bg-slate-800 rounded-lg p-6">
+                        <h3 class="text-xl font-bold mb-4 border-b border-slate-700 pb-2">Konu Bilgileri</h3>
+                        <div id="thread-info-sidebar" class="space-y-3 text-sm">
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <button id="scroll-to-top" class="btn btn-primary"> <i data-lucide="arrow-up"></i> </button>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="common.js" type="module"></script>
+    <script src="konu-detay-script.js" type="module"></script>
+</body>
+</html>
